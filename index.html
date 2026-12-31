@@ -1040,3 +1040,21 @@
     }, true);
   })();
 </script>
+<script>
+(function(){
+  const bag = document.getElementById('bagOverlay');
+  if(!bag) return;
+  let allow = false, until = 0;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button,a');
+    if(!b) return;
+    if(b.id === 'openBag' || b.id === 'heroQr'){ allow = true; until = 0; return; }
+    if(/add to (bag|cart)/i.test(b.textContent || '')){ allow = false; until = Date.now() + 2500; bag.classList.remove('open'); }
+  }, true);
+  new MutationObserver(() => {
+    if(!allow && Date.now() < until) bag.classList.remove('open');
+  }).observe(bag, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+</body>
+</html>
