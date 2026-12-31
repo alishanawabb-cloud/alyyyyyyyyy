@@ -1,1060 +1,215 @@
-  <!doctype html>
+ <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>alishorajewels | Waterproof 18K Gold Stainless Steel Jewellery</title>
-  <meta name="description" content="Anti-tarnish, waterproof 18K champagne-gold stainless steel jewellery by alishorajewels." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --cream: #FAF6F0;
-      --cream-alt: #F3ECE1;
       --card: #FFFFFF;
       --espresso: #2B1714;
       --ink: #1C1917;
       --muted: #5C534E;
       --gold: #B68D40;
       --gold-soft: rgba(182, 141, 64, 0.34);
-      --gold-tint: rgba(182, 141, 64, 0.12);
       --line: rgba(28, 25, 23, 0.11);
       --accent: #C2410C;
       --serif: "Playfair Display", Georgia, serif;
-      --sans: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
-      --mono: "IBM Plex Mono", ui-monospace, monospace;
-
-      /* Motion curves: Slow-in/slow-out, Snappy timing */
-      --ease-io: cubic-bezier(0.45, 0, 0.55, 1);
-      --silk: cubic-bezier(0.22, 1, 0.36, 1);
-      --snap: cubic-bezier(0.18, 1.32, 0.32, 1);
+      --sans: "Poppins", sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-variant-numeric: tabular-nums; overflow-x: hidden; }
-
-    /* Keyframes */
-    @keyframes poseIn {
-      0% { opacity: 0; transform: translate3d(12px, 20px, 0) scale(0.96); }
-      65% { opacity: 1; transform: translate3d(-2px, -3px, 0) scale(1.012); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @keyframes arcLift {
-      0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-      28% { transform: translate3d(4px, 6px, 0) scale(0.96, 1.03) rotate(1.6deg); }
-      70% { transform: translate3d(-5px, -9px, 0) scale(1.045, 0.98) rotate(-1.8deg); }
-      100% { transform: translate3d(-3px, -7px, 0) scale(1.04) rotate(-1.2deg); }
-    }
-    @keyframes sparkFloat {
-      0%, 100% { opacity: 0.35; transform: scale(0.8) rotate(0deg); }
-      50% { opacity: 1; transform: scale(1.25) rotate(180deg); }
-    }
-    @keyframes exFeedback {
-      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(182, 141, 64, 0.72); }
-      35% { transform: scaleX(1.14) scaleY(0.84); }
-      72% { transform: scaleX(0.95) scaleY(1.07); box-shadow: 0 0 0 14px rgba(182, 141, 64, 0); }
-      100% { transform: scale(1); }
-    }
-    @keyframes printerHum {
-      0%, 100% { transform: translateY(0); }
-      25% { transform: translateY(0.8px); }
-      75% { transform: translateY(0.4px); }
-    }
-    .feedback-pop { animation: exFeedback 440ms var(--snap); }
-
-    /* Announcement Strip */
-    .announce {
-      background: var(--espresso); color: #F5EFEA; text-align: center;
-      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
-      padding: 9px 14px; border-bottom: 1px solid rgba(226, 192, 125, 0.3);
-    }
-
-    /* Sticky Header */
-    header.hdr {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(250, 246, 240, 0.95); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-    .hdr-inner {
-      max-width: 1200px; margin: 0 auto; padding: 14px 22px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-    }
-    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--gold); }
-    .brand img, .brand svg { width: 36px; height: 36px; object-fit: contain; transition: transform 320ms var(--snap); }
-    .brand:hover img, .brand:hover svg { transform: rotate(-6deg) scale(1.08); }
-    .brand-name { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
-    .nav { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
-    .nav-link, .nav-btn {
-      background: none; border: none; padding: 4px 2px; font-family: var(--sans);
-      font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; position: relative;
-      transition: color 180ms var(--ease-io);
-    }
-    .nav-link::after, .nav-btn::after {
-      content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 1.5px;
-      background: var(--gold); transform: scaleX(0); transform-origin: right;
-      transition: transform 200ms var(--snap);
-    }
-    .nav-link:hover::after, .nav-btn:hover::after, .nav-btn.active::after { transform: scaleX(1); transform-origin: left; }
-    .nav-link:hover, .nav-btn:hover, .nav-btn.active { color: var(--gold); }
-
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
-    section.sec { padding: 56px 0; border-bottom: 1px solid var(--line); }
-    .sec-title { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 40px); font-weight: 600; text-align: center; margin: 0 0 10px; }
-    .sec-sub { text-align: center; color: var(--muted); font-size: 13.5px; max-width: 620px; margin: 0 auto 28px; }
-
-    /* Buttons */
-    .btn, .btn-ghost, .btn-wa {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; padding: 11px 18px; border-radius: 999px; cursor: pointer; text-decoration: none;
-      transition: transform 170ms var(--snap), background-color 220ms var(--ease-io), opacity 180ms var(--ease-io);
-    }
-    .btn:hover, .btn-ghost:hover, .btn-wa:hover { transform: translateY(-2px); }
-    .btn:active, .btn-ghost:active, .btn-wa:active { transform: scaleX(1.09) scaleY(0.85) translateY(1px); transition-duration: 75ms; }
-    .btn { background: var(--espresso); color: #FFF; border: 1px solid var(--espresso); }
-    .btn-ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
-    .btn-wa { background: var(--accent); color: #FFF; border: 1px solid var(--accent); }
-    .btn-sm { padding: 7px 12px; font-size: 10px; }
-
-    /* Hero */
-    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; padding: 48px 0 36px; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); }
+    .announce { background: var(--espresso); color: #F5EFEA; text-align: center; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; padding: 9px 14px; }
+    header.hdr { position: sticky; top: 0; z-index: 40; background: rgba(250,246,240,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .hdr-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); text-decoration: none; }
+    .nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav a, .nav button { background: none; border: none; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: none; cursor: pointer; }
+    .nav button#openBag { background: var(--espresso); color: #FFF; padding: 8px 14px; border-radius: 999px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .hero { padding: 48px 0 34px; text-align: center; border-bottom: 1px solid var(--line); }
     .pill { display: inline-block; border: 1px solid var(--gold-soft); background: #FFF; padding: 6px 14px; border-radius: 999px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--espresso); }
-    .hero h1 { font-family: var(--serif); font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08; margin: 14px 0; }
-    .hero p { color: var(--muted); line-height: 1.75; margin: 0 0 22px; max-width: 520px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .hero-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: 0 10px 28px rgba(28,25,23,0.06); position: relative; overflow: hidden; }
-    .hero-box img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 14px; background: #EFECE6; transition: transform 520ms var(--silk); }
-    .hero-box:hover img { animation: arcLift 660ms var(--silk) forwards; }
-    .hero-spark { position: absolute; top: 28px; right: 28px; color: var(--gold); font-size: 16px; pointer-events: none; animation: sparkFloat 3.2s var(--ease-io) infinite; }
-    .hero-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12.5px; font-weight: 600; }
-
-    /* Trust Ribbon */
-    .trust-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 18px 0 36px; border-bottom: 1px solid var(--line); }
-    .trust-pill { background: var(--card); border: 1px solid var(--gold-soft); border-radius: 14px; padding: 12px 14px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--espresso); transition: transform 240ms var(--silk); }
-    .trust-pill:hover { transform: translateY(-3px); }
-    .trust-pill small { display: block; font-weight: 400; color: var(--muted); font-size: 11px; margin-top: 2px; }
-
-    /* Search & Category Bar */
-    .controls { display: flex; flex-direction: column; gap: 14px; margin-bottom: 26px; }
-    .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .search { width: 100%; max-width: 440px; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13.5px; }
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
-    .tab { background: var(--card); border: 1px solid var(--line); color: var(--ink); padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: transform 160ms var(--snap), background-color 200ms var(--ease-io); }
-    .tab:active { transform: scaleX(1.08) scaleY(0.86); }
+    .hero h1 { font-family: var(--serif); font-size: clamp(32px, 4.5vw, 52px); margin: 14px auto; max-width: 720px; }
+    .hero p { color: var(--muted); max-width: 560px; margin: 0 auto 22px; line-height: 1.7; }
+    .sec { padding: 48px 0; border-bottom: 1px solid var(--line); }
+    .sec-title { font-family: var(--serif); font-size: 32px; text-align: center; margin: 0 0 8px; }
+    .sec-sub { text-align: center; color: var(--muted); font-size: 13.5px; margin: 0 0 26px; }
+    .controls { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .search { width: 100%; max-width: 420px; padding: 11px 16px; border-radius: 999px; border: 1px solid var(--line); background: #FFF; font-size: 13.5px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .tab { background: #FFF; border: 1px solid var(--line); padding: 8px 15px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .tab.active { background: var(--espresso); color: #FFF; border-color: var(--espresso); }
-
-    /* Product Grid */
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .grid:hover .card:not(:hover) { opacity: 0.72; filter: saturate(0.85); }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px;
-      display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 16px rgba(28,25,23,0.04); position: relative;
-      animation: poseIn 520ms var(--ease-io) both; animation-delay: var(--delay, 0ms);
-      transition: opacity 240ms var(--ease-io), filter 240ms var(--ease-io), transform 320ms var(--silk), box-shadow 320ms var(--silk);
-    }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(28,25,23,0.1); }
-    .pic-wrap { position: relative; cursor: pointer; overflow: hidden; border-radius: 12px; }
-    .pic { width: 100%; aspect-ratio: 4 / 3.6; object-fit: cover; border-radius: 12px; background: #F2EFE9; display: block; transition: transform 520ms var(--silk); }
-    .card:hover .pic { animation: arcLift 650ms var(--silk) forwards; }
-    .sheen {
-      position: absolute; inset: 0;
-      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.42) 50%, transparent 70%);
-      transform: translateX(-130%); transition: transform 680ms var(--ease-io); pointer-events: none; z-index: 1;
-    }
-    .card:hover .sheen { transform: translateX(130%); }
-    .wish-btn {
-      position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; z-index: 2;
-      background: rgba(255,255,255,0.92); border: 1px solid var(--line); cursor: pointer;
-      display: grid; place-items: center; font-size: 15px; color: var(--muted); transition: transform 220ms var(--snap);
-    }
-    .wish-btn:hover { transform: scale(1.18) rotate(-8deg); }
-    .wish-btn.liked { color: #BE123C; border-color: #FECDD3; background: #FFF1F2; animation: exFeedback 380ms var(--snap); }
-    .tag-chip {
-      position: absolute; top: 10px; left: 10px; z-index: 2; background: rgba(43,23,20,0.88); color: #F5EFEA;
-      font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px;
-      transition: transform 320ms var(--snap);
-    }
-    .card:hover .tag-chip { transform: translateY(2px); }
-    .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 16px rgba(28,25,23,0.04); }
+    .pic { width: 100%; aspect-ratio: 4/3.5; object-fit: cover; border-radius: 12px; background: #EFECE6; }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     .card h3 { font-family: var(--serif); font-size: 18px; margin: 0; }
-    .price { font-size: 14px; font-weight: 700; color: var(--espresso); white-space: nowrap; }
+    .price { font-weight: 700; color: var(--espresso); }
     .note { margin: 0; font-size: 12.5px; color: var(--muted); }
-    .size { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--cream); font-size: 12px; }
-    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+    .btn, .btn-wa { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; text-decoration: none; border: none; }
+    .btn { background: var(--espresso); color: #FFF; }
+    .btn-wa { background: var(--accent); color: #FFF; }
 
-    /* Gift Combos */
-    .gift-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .gift-card {
-      background: linear-gradient(135deg, #FFFFFF 0%, #F7EFE4 100%);
-      border: 1px solid var(--gold-soft); border-radius: 20px; padding: 24px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-      transition: transform 280ms var(--silk);
-    }
-    .gift-card:hover { transform: translateY(-3px); }
-    .gift-badge { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
-    .gift-card h3 { font-family: var(--serif); font-size: 22px; margin: 4px 0; }
-    .gift-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px; }
-
-    /* Promise & Reviews */
-    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .info-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; text-align: center; box-shadow: 0 6px 20px rgba(28,25,23,0.04); transition: transform 260ms var(--silk); }
-    .info-card:hover { transform: translateY(-3px); }
-    .info-card h3 { font-family: var(--serif); font-size: 18px; margin: 0 0 8px; }
-    .info-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
-    .stars { color: var(--gold); letter-spacing: 0.14em; margin-bottom: 10px; font-size: 13px; }
-    .rev-author { display: block; margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--ink); }
-
-    /* Accordion FAQ */
-    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
-    details.faq-item { background: var(--card); border: 1px solid var(--line); border-left: 4px solid #9F4A54; border-radius: 14px; padding: 18px 22px; }
-    details.faq-item summary { font-family: var(--serif); font-size: 17px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-    details.faq-item summary::after { content: "+"; font-family: var(--sans); font-size: 18px; color: var(--gold); transition: transform 220ms var(--snap); }
-    details.faq-item[open] summary::after { content: "−"; }
-    details.faq-item p { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; animation: poseIn 260ms var(--silk) both; }
-
-    /* Sales Analytics Section */
-    #salesSection { display: none; padding: 44px 0; border-bottom: 1px solid var(--line); }
-    #salesSection.open { display: block; animation: poseIn 320ms var(--silk) both; }
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
-    .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-    .kpi.dark { background: var(--espresso); color: #FFF; }
-    .kpi small { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.78; }
-    .kpi strong { display: block; font-family: var(--serif); font-size: 28px; margin-top: 6px; }
-    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-    .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; align-items: end; height: 140px; padding-top: 12px; }
-    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
-    .bar { width: 100%; max-width: 36px; background: var(--gold); border-radius: 6px 6px 0 0; min-height: 8px; transition: height 420ms var(--silk); }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
-    th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
-
-    /* Footer */
-    footer.ftr { background: var(--espresso); color: #F5EFEA; padding: 44px 0 34px; }
-    .ftr-grid { max-width: 1200px; margin: 0 auto; padding: 0 22px 26px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; border-bottom: 1px solid rgba(255,255,255,0.14); }
-    .ftr h3 { font-family: var(--serif); color: #E2C07D; margin: 0 0 10px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
-    .ftr a { display: block; color: rgba(245,239,234,0.85); text-decoration: none; font-size: 13px; margin-bottom: 6px; }
-    .ftr-base { max-width: 1200px; margin: 0 auto; padding: 16px 22px 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: rgba(245,239,234,0.7); }
-
-    /* Floating WhatsApp Pill */
-    .wa-float {
-      position: fixed; right: 20px; bottom: 20px; z-index: 45;
+    /* Pouch Toast Animation (No Auto Bag Open) */
+    .pouch-toast {
+      position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 120px) scale(0.92);
       background: var(--espresso); color: #F5EFEA; border: 1px solid var(--gold);
-      padding: 11px 18px; border-radius: 999px; text-decoration: none;
-      font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-      box-shadow: 0 10px 24px rgba(28,25,23,0.22); transition: transform 240ms var(--snap);
+      padding: 12px 20px; border-radius: 999px; display: flex; align-items: center; gap: 10px;
+      font-size: 12.5px; font-weight: 500; box-shadow: 0 14px 30px rgba(28,25,23,0.28);
+      opacity: 0; pointer-events: none; z-index: 80;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
     }
-    .wa-float:hover { transform: translateY(-3px) scale(1.03); }
+    .pouch-toast.show { transform: translate(-50%, 0) scale(1); opacity: 1; }
 
-    /* Overlays */
-    .overlay { position: fixed; inset: 0; background: rgba(28,25,23,0.58); display: none; z-index: 60; }
+    /* Bag Drawer (Opens ONLY when user clicks Bag button) */
+    .overlay { position: fixed; inset: 0; background: rgba(28,25,23,0.58); display: none; z-index: 70; }
     .overlay.open { display: flex; }
-    .drawer { margin-left: auto; width: min(440px, 100%); height: 100%; background: var(--cream); padding: 24px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; animation: poseIn 280ms var(--silk) both; }
-    .modal { margin: auto; width: min(640px, calc(100% - 28px)); background: var(--cream); border-radius: 18px; padding: 24px; max-height: 90vh; overflow-y: auto; animation: poseIn 280ms var(--silk) both; }
-    .qv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
-    .qv-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; background: #EFECE6; }
-    .bag-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .drawer { margin-left: auto; width: min(420px, 100%); height: 100%; background: var(--cream); padding: 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+    .bag-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
     .qty { display: inline-flex; align-items: center; gap: 8px; }
-    .qty button { width: 26px; height: 26px; border: 1px solid var(--line); background: #FFF; border-radius: 6px; cursor: pointer; transition: transform 140ms var(--snap); }
-    .qty button:active { transform: scale(0.84); }
-    .qr-box { background: #FFF; border: 1px solid var(--gold-soft); border-radius: 14px; padding: 14px; text-align: center; display: grid; gap: 8px; }
-    .qr-box img { width: 180px; height: 230px; object-fit: contain; margin: 0 auto; }
-    .form { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
-    .form label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
-    .form input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); background: #FFF; border-radius: 10px; font-size: 13px; }
-    .photo-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
-
-    /* Interactive Thermal Receipt Printer (Luxury Espresso & Champagne Gold) */
-    .rp-wrap { display: none; margin: 8px auto 24px; width: 100%; max-width: 340px; user-select: none; animation: poseIn 320ms var(--silk) both; }
-    .rp-wrap.open { display: block; }
-    .rp-machine {
-      position: relative; border-radius: 26px; padding: 16px 16px 32px; color: #F5EFEA;
-      background: linear-gradient(180deg, #3D211D 0%, #2B1714 52%, #1D0F0D 100%);
-      border: 1px solid rgba(226, 192, 125, 0.35);
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.25), inset 0 -3px 6px rgba(0,0,0,0.45), 0 22px 36px -18px rgba(43,23,20,0.65);
-    }
-    .rp-machine.printing { animation: printerHum 0.22s linear infinite; }
-    .rp-screen {
-      display: flex; align-items: center; justify-content: space-between; height: 68px;
-      border-radius: 16px; background: #140A08; padding: 0 16px;
-      border: 1px solid rgba(182,141,64,0.24);
-      box-shadow: inset 0 2px 7px rgba(0,0,0,0.85);
-    }
-    .rp-screen small { display: block; font-size: 11px; color: rgba(245,239,234,0.68); }
-    .rp-total { font-size: 24px; font-weight: 600; color: #E2C07D; letter-spacing: -0.02em; }
-    .rp-status { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: rgba(245,239,234,0.82); }
-    .rp-led { width: 8px; height: 8px; border-radius: 50%; background: #53e08d; box-shadow: 0 0 8px #53e08d; }
-    .rp-machine.printing .rp-led { background: #E2C07D; box-shadow: 0 0 10px #E2C07D; }
-    .rp-action {
-      margin-top: 12px; width: 100%; height: 44px; border: none; border-radius: 13px; cursor: pointer;
-      background: linear-gradient(180deg, #FFF9EE, #EFE0C2); color: var(--espresso);
-      font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-      box-shadow: inset 0 1px 0 #FFF, 0 3px 0 #120907, 0 8px 14px -6px rgba(0,0,0,0.5);
-      transition: transform 120ms var(--snap);
-    }
-    .rp-action:active { transform: translateY(2px); }
-    .rp-slot {
-      position: absolute; left: 22px; right: 22px; bottom: 12px; height: 10px; border-radius: 999px;
-      background: #080403; box-shadow: inset 0 2px 4px #000, 0 1px 0 rgba(226,192,125,0.25);
-    }
-    .rp-stub {
-      display: none; position: absolute; left: 14px; right: 14px; top: 5px; height: 7px; background: #F5EFE4;
-      -webkit-mask: conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/9px 100%;
-      mask: conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/9px 100%;
-    }
-    .rp-wrap.torn .rp-stub { display: block; }
-    .rp-stage { position: relative; margin-top: -16px; padding: 0 26px; clip-path: inset(0 -50px -220px -50px); }
-    .rp-paper-wrap { will-change: transform; transform-origin: 50% 0%; cursor: grab; touch-action: none; }
-    .rp-paper-wrap:active { cursor: grabbing; }
-    .rp-paper {
-      position: relative; background: linear-gradient(180deg, #F4EFE4, #FFFDF9 42%, #F7F2E7);
-      padding: 22px 18px 26px; font-family: var(--mono); font-size: 11.5px; line-height: 18px; color: #2A2926;
-      filter: drop-shadow(0 1px 1px rgba(40,30,10,0.2)) drop-shadow(0 14px 16px rgba(40,30,10,0.18));
-      -webkit-mask: conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/9px 100%;
-      mask: conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/9px 100%;
-    }
-    .rp-wrap.torn .rp-paper {
-      -webkit-mask: conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/9px 51% repeat-x, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/9px 51% repeat-x;
-      mask: conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/9px 51% repeat-x, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/9px 51% repeat-x;
-    }
-    .rp-rule { margin: 9px 0; border-top: 1px dashed rgba(42,41,38,0.35); }
-    .rp-row { display: flex; justify-content: space-between; gap: 10px; }
-    .rp-shade {
-      position: absolute; left: 26px; right: 26px; top: 0; height: 16px; pointer-events: none;
-      background: linear-gradient(180deg, rgba(40,32,16,0.4), transparent); transition: opacity 150ms;
-    }
-    .rp-wrap.torn .rp-shade { opacity: 0; }
-    .rp-foot-btns { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
-
-    @media (max-width: 900px) {
-      .hero, .grid, .gift-grid, .cards-3, .kpis, .ftr-grid, .qv-grid { grid-template-columns: 1fr; }
-      .trust-strip { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
+    .qty button { width: 26px; height: 26px; border: 1px solid var(--line); background: #FFF; border-radius: 6px; cursor: pointer; }
+    footer { background: var(--espresso); color: #F5EFEA; text-align: center; padding: 28px 16px; font-size: 12.5px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="announce">Free Pan-India Shipping Above ₹499 • Complimentary Keepsake Pouch on Every Order</div>
-
   <header class="hdr">
     <div class="hdr-inner">
-      <a href="#top" class="brand"><span id="logoSlot"></span><span class="brand-name" id="brandName"></span></a>
+      <a href="#top" class="brand">alishorajewels</a>
       <nav class="nav">
-        <a href="#collection" class="nav-link">Collection</a>
-        <a href="#gifts" class="nav-link">Gift Sets</a>
-        <a href="#promise" class="nav-link">Promise</a>
-        <a href="#reviews" class="nav-link">Reviews</a>
-        <a href="#faq" class="nav-link">FAQ</a>
-        <button type="button" class="nav-btn" id="toggleSales">Sales</button>
-        <button type="button" class="nav-btn" id="openPhotos">Swap Photos</button>
-        <button type="button" class="nav-btn" id="openBag">Bag (<span id="bagCount">0</span>)</button>
+        <a href="#collection">Collection</a>
+        <a href="#promise">Promise</a>
+        <button type="button" id="openBag">Bag (<span id="bagCount">0</span>)</button>
       </nav>
     </div>
   </header>
 
-  <main id="top">
-    <div class="wrap">
-      <section id="salesSection">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-          <h2 class="sec-title" style="text-align:left;margin:0;">Sales &amp; Orders Analytics</h2>
-          <div style="display:flex;gap:8px;">
-            <button type="button" class="btn btn-sm" id="exportCsv">Export CSV</button>
-            <button type="button" class="btn-ghost btn-sm" id="hideSales">Close</button>
-          </div>
-        </div>
-        <div class="kpis" id="kpiCards"></div>
-        <div class="panel">
-          <strong style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Revenue by Piece (₹)</strong>
-          <div class="bars" id="revBars"></div>
-        </div>
-        <div class="panel" style="overflow-x:auto;">
-          <table><thead><tr><th>Invoice</th><th>Customer</th><th>Pieces</th><th>UTR</th><th>Total</th><th>Status</th><th>Bill</th></tr></thead><tbody id="orderRows"></tbody></table>
-        </div>
-      </section>
+  <main id="top" class="wrap">
+    <section class="hero">
+      <span class="pill">Anti-Tarnish • Waterproof 18K PVD</span>
+      <h1>Everyday luxury, <em>crafted to stay golden.</em></h1>
+      <p>18K champagne-gold stainless steel jewellery designed for daily Indian weather. Add pieces to your keepsake pouch and continue shopping smoothly.</p>
+      <a href="#collection" class="btn">Explore Collection</a>
+    </section>
 
-      <section class="hero">
-        <div>
-          <span class="pill">Anti-Tarnish • Waterproof PVD</span>
-          <h1>Everyday luxury, <em>crafted to stay golden.</em></h1>
-          <p>18K champagne-gold stainless steel jewellery designed for Indian weather—shop directly, order on WhatsApp, or pay via Paytm UPI QR.</p>
-          <div class="hero-actions">
-            <a href="#collection" class="btn">Explore Collection</a>
-            <button type="button" class="btn-ghost" id="heroQr">Pay via UPI QR</button>
-          </div>
-        </div>
-        <div class="hero-box">
-          <span class="hero-spark" aria-hidden="true">✦</span>
-          <img id="heroImg" alt="alishorajewels featured piece" />
-          <div class="hero-meta"><span id="heroTitle"></span><span id="heroPrice"></span></div>
-        </div>
-      </section>
-
-      <div class="trust-strip">
-        <div class="trust-pill">18K Gold PVD<small>Long-lasting champagne tone</small></div>
-        <div class="trust-pill">Water &amp; Sweat Proof<small>Safe for daily humid weather</small></div>
-        <div class="trust-pill">24–48 Hr Dispatch<small>Tracked Pan-India delivery</small></div>
-        <div class="trust-pill">Gift-Ready Box<small>Includes care card &amp; pouch</small></div>
+    <section class="sec" id="collection">
+      <h2 class="sec-title">Curated Collection</h2>
+      <p class="sec-sub">Add pieces to your pouch and keep browsing—open your bag whenever you're ready.</p>
+      <div class="controls">
+        <input class="search" id="searchInput" type="search" placeholder="Search jewellery, e.g. butterfly, heart, bangle..." />
+        <div class="tabs" id="catTabs"></div>
       </div>
+      <div class="grid" id="grid"></div>
+    </section>
 
-      <section class="sec" id="collection">
-        <h2 class="sec-title">Curated Collection</h2>
-        <p class="sec-sub">Click any photo for details, save favourites with ♡, or add straight to your bag.</p>
-        <div class="controls">
-          <div class="search-row">
-            <input class="search" id="searchInput" type="search" placeholder="Search jewellery, e.g. heart, bangle, clover..." />
-            <button type="button" class="tab" id="wishFilterBtn">Saved (0)</button>
-          </div>
-          <div class="tabs" id="catTabs"></div>
-        </div>
-        <div class="grid" id="grid"></div>
-      </section>
-
-      <section class="sec" id="gifts">
-        <h2 class="sec-title">Curated Gift Combos</h2>
-        <p class="sec-sub">Thoughtful pairings with complimentary gift wrapping and handwritten note.</p>
-        <div class="gift-grid" id="giftGrid"></div>
-      </section>
-
-      <section class="sec" id="promise">
-        <h2 class="sec-title">The Alishora Promise</h2>
-        <p class="sec-sub">Every piece is built for daily wear without fading or discomfort.</p>
-        <div class="cards-3">
-          <article class="info-card"><h3>100% Anti-Tarnish</h3><p>PVD coating locks in the champagne-gold shine for long-term wear.</p></article>
-          <article class="info-card"><h3>Water &amp; Sweat Proof</h3><p>Made for daily routines—wear comfortably through humid weather.</p></article>
-          <article class="info-card"><h3>Skin-Friendly Steel</h3><p>Hypoallergenic stainless steel base with zero green marks.</p></article>
-        </div>
-      </section>
-
-      <section class="sec" id="reviews">
-        <h2 class="sec-title">Customer Love</h2>
-        <p class="sec-sub">Notes from buyers across India.</p>
-        <div class="cards-3">
-          <article class="info-card"><div class="stars">★★★★★</div><p>“Butterfly Glow Necklace and Clover Set both look like fine jewellery.”</p><span class="rev-author">— Priya S., New Delhi</span></article>
-          <article class="info-card"><div class="stars">★★★★★</div><p>“The 4-piece heart set is effortless to gift and stays bright.”</p><span class="rev-author">— Ananya R., Mumbai</span></article>
-          <article class="info-card"><div class="stars">★★★★★</div><p>“Crystal Luxe Bangle still looks new after daily wear.”</p><span class="rev-author">— Sneha K., Bengaluru</span></article>
-        </div>
-      </section>
-
-      <section class="sec" id="faq" style="border-bottom:none;">
-        <h2 class="sec-title">Care &amp; Order FAQ</h2>
-        <div class="faq-list">
-          <details class="faq-item" open><summary>1. How do I place my order?</summary><p>Add pieces to your bag for Paytm UPI QR + UTR billing, or click “WhatsApp” on any card for direct assistance.</p></details>
-          <details class="faq-item"><summary>2. How fast is delivery across India?</summary><p>Orders are dispatched within 24–48 hours and delivered in 3–6 working days via tracked courier.</p></details>
-          <details class="faq-item"><summary>3. How should I care for 18K PVD stainless steel?</summary><p>Wipe gently with a soft dry cloth after use and store in the keepsake pouch away from direct perfume spray.</p></details>
-        </div>
-      </section>
-    </div>
+    <section class="sec" id="promise" style="border-bottom:none;text-align:center;">
+      <h2 class="sec-title">The Alishora Promise</h2>
+      <p class="sec-sub">100% Anti-Tarnish • Water &amp; Sweat Proof • Skin-Friendly Stainless Steel</p>
+    </section>
   </main>
 
-  <footer class="ftr">
-    <div class="ftr-grid">
-      <div><h3 id="footBrand"></h3><p style="margin:0;font-size:13px;opacity:0.85;">Golden &amp; champagne anti-tarnish jewellery crafted for everyday luxury.</p></div>
-      <div><h3>Explore</h3><a href="#collection">Collection</a><a href="#gifts">Gift Combos</a><a href="#reviews">Customer Reviews</a><a href="#faq">Care &amp; FAQ</a></div>
-      <div><h3>UPI &amp; Support</h3><span id="footUpi" style="font-size:13px;opacity:0.9;"></span></div>
-    </div>
-    <div class="ftr-base"><span id="footCopy"></span><span>NEW DELHI, INDIA</span></div>
-  </footer>
+  <footer>© 2027 alishorajewels • New Delhi, India</footer>
 
-  <a class="wa-float" id="waFloat" target="_blank" rel="noopener">Chat on WhatsApp</a>
-
-  <!-- Quick View Modal -->
-  <div class="overlay" id="qvOverlay">
-    <div class="modal" id="qvBody"></div>
-  </div>
+  <!-- Pouch Toast -->
+  <div class="pouch-toast" id="pouchToast"><span>👝</span><span id="pouchMsg">Added to keepsake pouch</span></div>
 
   <!-- Bag Drawer -->
   <div class="overlay" id="bagOverlay">
     <aside class="drawer">
-      <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-family:var(--serif);font-size:22px;">Your Bag</strong><button type="button" class="nav-btn" id="closeBag">Close</button></div>
-      <div id="shipNote" style="font-size:12px;color:var(--muted);"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-family:var(--serif);font-size:22px;">Your Bag</strong>
+        <button type="button" class="tab" id="closeBag">Close</button>
+      </div>
       <div id="bagList"></div>
-      <div style="display:flex;justify-content:space-between;font-weight:700;"><span>Total</span><span id="bagTotal">₹0</span></div>
-      <div class="qr-box">
-        <strong style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Paytm UPI QR</strong>
-        <img id="qrImg" alt="Paytm UPI QR" onerror="this.style.display='none';document.getElementById('qrNote').style.display='block';" />
-        <div id="qrNote" style="display:none;font-size:11.5px;color:var(--muted);">Swap Photos se QR upload karein.</div>
-        <div style="display:flex;justify-content:center;gap:8px;align-items:center;font-weight:600;font-size:12.5px;"><span id="qrUpi"></span><button type="button" class="btn-ghost btn-sm" id="copyUpi">Copy</button></div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;margin-top:auto;">
+        <span>Total</span><span id="bagTotal">₹0</span>
       </div>
-      <form class="form" id="orderForm">
-        <label for="cName">Full Name *</label><input id="cName" required />
-        <label for="cPhone">Phone *</label><input id="cPhone" required />
-        <label for="cAddr">Address *</label><input id="cAddr" required />
-        <label for="cUtr">UPI UTR / Transaction ID *</label><input id="cUtr" required />
-        <button type="submit" class="btn">Confirm Order &amp; Print Receipt</button>
-      </form>
-
-      <!-- Interactive Thermal Receipt Printer -->
-      <div class="rp-wrap" id="receiptPrinter">
-        <div class="rp-machine" id="rpMachine">
-          <div class="rp-screen">
-            <div><small>Invoice Total</small><div class="rp-total" id="rpScreenTotal">₹0</div></div>
-            <div class="rp-status"><span id="rpStatusText">Printing</span><span class="rp-led"></span></div>
-          </div>
-          <button type="button" class="rp-action" id="rpActionBtn">Tear Off Receipt</button>
-          <div class="rp-slot"><span class="rp-stub"></span></div>
-        </div>
-        <div class="rp-stage">
-          <div class="rp-paper-wrap" id="rpPaperWrap">
-            <div class="rp-paper" id="rpPaperContent"></div>
-          </div>
-          <span class="rp-shade"></span>
-        </div>
-        <div class="rp-foot-btns" id="rpFootBtns"></div>
-      </div>
+      <a class="btn-wa" id="waCheckout" target="_blank" rel="noopener">Order Bag on WhatsApp</a>
     </aside>
   </div>
 
-  <!-- Swap Photos Modal -->
-  <div class="overlay" id="photoOverlay">
-    <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font-family:var(--serif);font-size:22px;">Swap &amp; Lock Photos</strong><button type="button" class="nav-btn" id="closePhotos">Close</button></div>
-      <div id="photoRows"></div>
-      <div style="margin-top:14px;"><button type="button" class="btn" id="saveHtmlBtn">Download Ready HTML (Photos Saved)</button></div>
-    </div>
-  </div>
-
-  <script id="appScript">
-    const CONFIG = {
-      brand: "alishorajewels",
-      initials: "AJ",
-      owner: "Alisha",
-      upi: "alishanawab@ptyes",
-      whatsapp: "919899924458",
-      freeShipAbove: 499,
-      storageKey: "alishora_orders",
-      wishKey: "alishora_wishlist",
-      prefix: "ALJ"
-    };
-    const CATEGORIES = ["All", "Sets", "Necklaces", "Bracelets"];
+  <script>
+    const WA_NUMBER = "919999999999"; // Apna WhatsApp number 91 ke saath daalein
     const PRODUCTS = [
-      { id: "heart", name: "Golden Heart Luxury 4-Piece Set", category: "Sets", badge: "Bestseller", note: "Necklace, bracelet, ring & studs", detail: "Complete 4-piece 18K champagne-gold PVD set on 316L stainless steel. Featherlight and tarnish-resistant.", sizes: ["18 inch Set", "16 inch Set"], price: 499, img: "images/heart.webp.png" },
-      { id: "clover", name: "Golden Clover Elegance Set", category: "Sets", badge: "Gift Pick", note: "Four-leaf pearl-tone motif", detail: "Minimalist four-leaf clover pendant and matching accents with anti-tarnish champagne finish.", sizes: ["16 inch", "18 inch"], price: 399, img: "images/clover.webp.png" },
-      { id: "butterfly", name: "Butterfly Glow Necklace", category: "Necklaces", badge: "Daily Wear", note: "Fine snake-chain charm", detail: "Fluid snake chain paired with a sculpted butterfly charm—made for layering or solo wear.", sizes: ["16 + 2 in", "18 + 2 in"], price: 299, img: "images/butterfly.webp.png" },
-      { id: "bow", name: "Golden Ribbon Bow Necklace", category: "Necklaces", badge: "New", note: "Sculpted ribbon bow drop", detail: "Dainty ribbon bow silhouette with high-polish 18K gold tone and lobster clasp.", sizes: ["16 inch", "18 inch"], price: 299, img: "images/bow.webp.png" },
-      { id: "bangle", name: "Golden Crystal Luxe Bangle", category: "Bracelets", badge: "Waterproof", note: "360° high-polish oval cuff", detail: "Ergonomic oval cuff set with micro-crystals and secure hinge lock.", sizes: ["2.4", "2.6"], price: 249, img: "images/bangle.webp.png" },
-      { id: "leaf", name: "Golden Black Stone Leaf Bracelet", category: "Bracelets", badge: "Limited", note: "Marquise onyx-tone inlay", detail: "Delicate leaf links accented with deep black marquise stones.", sizes: ["Adjustable"], price: 299, img: "images/leaf.webp.png" },
-      { id: "vine", name: "Golden Crystal Vine Bracelet", category: "Bracelets", badge: "Bestseller", note: "Delicate pave crystal link", detail: "Fine vine-inspired bracelet that catches soft evening light without irritation.", sizes: ["Adjustable"], price: 249, img: "images/vine.webp%20(2).png" }
+      { id: 1, name: "Butterfly Glow Necklace", cat: "Necklaces", price: 599, note: "18K champagne-gold snake chain", img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700&q=80" },
+      { id: 2, name: "Knotted Heart 4-Piece Set", cat: "Gift Sets", price: 1199, note: "Necklace, bracelet, ring & studs", img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700&q=80" },
+      { id: 3, name: "Crystal Luxe Bangle", cat: "Bracelets", price: 699, note: "Waterproof oval cuff clasp", img: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=700&q=80" },
+      { id: 4, name: "Lucky Clover Bracelet", cat: "Bracelets", price: 549, note: "Mother-of-pearl style gold clover", img: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700&q=80" },
+      { id: 5, name: "Dainty Gold Hoop Earrings", cat: "Earrings", price: 449, note: "Featherlight everyday huggies", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700&q=80" },
+      { id: 6, name: "Solitaire Minimal Ring", cat: "Rings", price: 399, note: "Tarnish-free stackable band", img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700&q=80" }
     ];
-    const COMBOS = [
-      { id: "combo-date", tag: "Save ₹99 • Free Gift Box", title: "Everyday Glow Duo", desc: "Butterfly Glow Necklace + Golden Crystal Vine Bracelet packed in a signature ribbon box.", price: 449, items: ["butterfly", "vine"] },
-      { id: "combo-bridal", tag: "Save ₹148 • Signature Hamper", title: "Golden Keepsake Trio", desc: "Golden Heart 4-Piece Set + Golden Crystal Luxe Bangle with handwritten gift note.", price: 599, items: ["heart", "bangle"] }
-    ];
-    const SEED_ORDERS = [
-      { invNo: "ALJ-10482", name: "Priya Sharma", phone: "98110XXXXX", addr: "New Delhi", utr: "601928374650", status: "Paid", total: 798, at: "Today", items: [{ name: "Golden Heart Luxury 4-Piece Set", sz: "18 inch Set", price: 499, qty: 1 }, { name: "Butterfly Glow Necklace", sz: "16 + 2 in", price: 299, qty: 1 }] },
-      { invNo: "ALJ-10481", name: "Ananya Rao", phone: "98200XXXXX", addr: "Mumbai", utr: "601928311204", status: "Packed", total: 399, at: "Yesterday", items: [{ name: "Golden Clover Elegance Set", sz: "16 inch", price: 399, qty: 1 }] }
-    ];
-    let logoSrc = "", qrSrc = "images/paytm-qr.jpg.JPG", activeCat = "All", queryText = "", onlySaved = false, bag = [];
-    let wishlist = JSON.parse(localStorage.getItem(CONFIG.wishKey) || "[]");
 
-    const byId = (id) => document.getElementById(id);
-    const popEl = (el) => { if (!el) return; el.classList.remove("feedback-pop"); void el.offsetWidth; el.classList.add("feedback-pop"); };
-    const monogram = () => `<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="#2B1714" stroke="#B68D40" stroke-width="1.5"/><text x="24" y="29.5" text-anchor="middle" fill="#E2C07D" font-family="Playfair Display, serif" font-size="17" font-weight="600">${CONFIG.initials}</text></svg>`;
-    const getOrders = () => [...JSON.parse(localStorage.getItem(CONFIG.storageKey) || "[]"), ...SEED_ORDERS];
+    let activeCat = "All", searchQuery = "", bag = [], toastTimer = null;
+    const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
 
-    function renderBrand() {
-      byId("brandName").textContent = CONFIG.brand;
-      byId("footBrand").textContent = CONFIG.brand;
-      byId("footUpi").textContent = `${CONFIG.owner} • ${CONFIG.upi}`;
-      byId("footCopy").textContent = `© 2026 ${CONFIG.brand.toUpperCase()}`;
-      byId("qrUpi").textContent = CONFIG.upi;
-      byId("waFloat").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hi ${CONFIG.brand}, I need help choosing a jewellery piece.`)}`;
-      byId("logoSlot").innerHTML = logoSrc ? `<img src="${logoSrc}" alt="${CONFIG.brand}" />` : monogram();
-      byId("heroImg").src = PRODUCTS[0].img;
-      byId("heroTitle").textContent = PRODUCTS[0].name;
-      byId("heroPrice").textContent = `₹${PRODUCTS[0].price}`;
-      const qr = byId("qrImg"); qr.src = qrSrc; qr.style.display = "block"; byId("qrNote").style.display = "none";
-      updateWishBtn();
+    function showPouch(name) {
+      const toast = document.getElementById("pouchToast");
+      document.getElementById("pouchMsg").textContent = `${name} added to pouch • Continue shopping`;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
     }
 
-    function updateWishBtn() {
-      const btn = byId("wishFilterBtn");
-      btn.textContent = `Saved (${wishlist.length})`;
-      btn.classList.toggle("active", onlySaved);
+    function addToBag(id) {
+      const item = PRODUCTS.find(p => p.id === id);
+      if (!item) return;
+      const found = bag.find(b => b.id === id);
+      if (found) found.qty += 1;
+      else bag.push({ ...item, qty: 1 });
+      updateBagUI();
+      showPouch(item.name); // Sirf pouch toast dikhega, bag drawer nahi khulega
     }
 
-    window.toggleWish = (id, ev) => {
-      if (ev) ev.stopPropagation();
-      wishlist = wishlist.includes(id) ? wishlist.filter(x => x !== id) : [...wishlist, id];
-      localStorage.setItem(CONFIG.wishKey, JSON.stringify(wishlist));
-      updateWishBtn();
-      renderGrid();
-    };
-
-    window.openQuickView = (id) => {
-      const p = PRODUCTS.find(x => x.id === id); if (!p) return;
-      const msg = encodeURIComponent(`Hi ${CONFIG.brand}, I want to order ${p.name} (₹${p.price}).`);
-      byId("qvBody").innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-          <span class="pill">${p.badge}</span>
-          <button type="button" class="nav-btn" onclick="document.getElementById('qvOverlay').classList.remove('open')">Close</button>
-        </div>
-        <div class="qv-grid">
-          <img src="${p.img}" alt="${p.name}" />
-          <div>
-            <h3 style="font-family:var(--serif);font-size:24px;margin:0 0 6px;">${p.name}</h3>
-            <div style="font-size:18px;font-weight:700;color:var(--espresso);margin-bottom:10px;">₹${p.price}</div>
-            <p class="note" style="line-height:1.7;margin-bottom:14px;">${p.detail}</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm" onclick="addToBag('${p.id}',this);document.getElementById('qvOverlay').classList.remove('open')">Add to Bag</button>
-              <a class="btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${msg}">Order on WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      `;
-      byId("qvOverlay").classList.add("open");
-    };
-
-    function renderTabs() {
-      byId("catTabs").innerHTML = CATEGORIES.map(c => `<button type="button" class="tab ${c === activeCat ? "active" : ""}" data-c="${c}">${c}</button>`).join("");
-      byId("catTabs").querySelectorAll("button").forEach(b => b.onclick = () => { activeCat = b.dataset.c; popEl(b); renderTabs(); renderGrid(); });
+    function changeQty(id, delta) {
+      const idx = bag.findIndex(b => b.id === id);
+      if (idx === -1) return;
+      bag[idx].qty += delta;
+      if (bag[idx].qty <= 0) bag.splice(idx, 1);
+      updateBagUI();
     }
 
-    function renderGrid() {
-      const q = queryText.trim().toLowerCase();
-      const rows = PRODUCTS.filter(p =>
-        (activeCat === "All" || p.category === activeCat) &&
-        (!onlySaved || wishlist.includes(p.id)) &&
-        (!q || p.name.toLowerCase().includes(q) || p.note.toLowerCase().includes(q))
-      );
-      byId("grid").innerHTML = rows.map((p, i) => {
-        const msg = encodeURIComponent(`Hi ${CONFIG.brand}, I want to order ${p.name} (₹${p.price}).`);
-        const liked = wishlist.includes(p.id);
-        return `<article class="card" style="--delay:${i * 55}ms">
-          <div class="pic-wrap" onclick="openQuickView('${p.id}')">
-            <span class="sheen"></span>
-            <span class="tag-chip">${p.badge}</span>
-            <button type="button" class="wish-btn ${liked ? "liked" : ""}" onclick="toggleWish('${p.id}',event)" aria-label="Save">${liked ? "♥" : "♡"}</button>
-            <img class="pic" src="${p.img}" alt="${p.name}" loading="lazy" />
-          </div>
+    function updateBagUI() {
+      const count = bag.reduce((s, i) => s + i.qty, 0);
+      const total = bag.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("bagCount").textContent = count;
+      document.getElementById("bagTotal").textContent = `₹${total}`;
+      const list = document.getElementById("bagList");
+      list.innerHTML = bag.length
+        ? bag.map(i => `<div class="bag-row"><div><strong>${i.name}</strong><br><small>₹${i.price} × ${i.qty}</small></div><div class="qty"><button onclick="changeQty(${i.id},-1)">-</button><span>${i.qty}</span><button onclick="changeQty(${i.id},1)">+</button></div></div>`).join("")
+        : `<p style="color:var(--muted);font-size:13px;">Your bag is empty.</p>`;
+      const msg = encodeURIComponent(`Hi alishorajewels! I want to order:\n` + bag.map(i => `• ${i.name} x${i.qty} (₹${i.price * i.qty})`).join("\n") + `\nTotal: ₹${total}`);
+      document.getElementById("waCheckout").href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+    }
+
+    function render() {
+      document.getElementById("catTabs").innerHTML = cats.map(c => `<button class="tab ${c === activeCat ? "active" : ""}" onclick="activeCat='${c}';render()">${c}</button>`).join("");
+      const filtered = PRODUCTS.filter(p => (activeCat === "All" || p.cat === activeCat) && p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+      document.getElementById("grid").innerHTML = filtered.map(p => `
+        <article class="card">
+          <img class="pic" src="${p.img}" alt="${p.name}" />
           <div class="card-top"><h3>${p.name}</h3><span class="price">₹${p.price}</span></div>
           <p class="note">${p.note}</p>
-          <select class="size" id="sz-${p.id}">${p.sizes.map(s => `<option>${s}</option>`).join("")}</select>
-          <div class="card-actions">
-            <button type="button" class="btn btn-sm" data-id="${p.id}">Add to Bag</button>
-            <a class="btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${msg}">WhatsApp</a>
+          <div class="actions">
+            <button type="button" class="btn" onclick="addToBag(${p.id})">Add to Bag</button>
+            <a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hi! I want to order ' + p.name + ' (₹' + p.price + ')')}">WhatsApp</a>
           </div>
-        </article>`;
-      }).join("") || `<p class="note">No matching pieces found.</p>`;
-      byId("grid").querySelectorAll("[data-id]").forEach(b => b.onclick = () => addToBag(b.dataset.id, b));
+        </article>`).join("");
     }
 
-    function renderGifts() {
-      byId("giftGrid").innerHTML = COMBOS.map(c => `
-        <article class="gift-card">
-          <div>
-            <span class="gift-badge">${c.tag}</span>
-            <h3>${c.title}</h3>
-            <p class="note" style="line-height:1.7;">${c.desc}</p>
-          </div>
-          <div class="gift-foot">
-            <strong style="font-size:18px;font-family:var(--serif);">₹${c.price}</strong>
-            <button type="button" class="btn btn-sm" onclick="addCombo('${c.id}',this)">Add Gift Combo</button>
-          </div>
-        </article>
-      `).join("");
-    }
+    document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; render(); });
+    document.getElementById("openBag").onclick = () => document.getElementById("bagOverlay").classList.add("open");
+    document.getElementById("closeBag").onclick = () => document.getElementById("bagOverlay").classList.remove("open");
+    document.getElementById("bagOverlay").onclick = e => { if (e.target.id === "bagOverlay") e.target.classList.remove("open"); };
 
-    window.addCombo = (cid, btn) => {
-      const c = COMBOS.find(x => x.id === cid); if (!c) return;
-      const key = `${c.id}|Gift Box`;
-      const f = bag.find(x => x.key === key);
-      if (f) f.qty++; else bag.push({ key, name: c.title, sz: "Gift Box", price: c.price, qty: 1 });
-      popEl(btn); renderBag(); byId("bagOverlay").classList.add("open");
-    };
-
-    window.addToBag = (id, btn) => {
-      const p = PRODUCTS.find(x => x.id === id), sz = byId(`sz-${id}`)?.value || p.sizes[0], key = `${id}|${sz}`;
-      const f = bag.find(x => x.key === key); if (f) f.qty++; else bag.push({ key, name: p.name, sz, price: p.price, qty: 1 });
-      popEl(btn); renderBag(); byId("bagOverlay").classList.add("open");
-    };
-    window.chgQty = (key, d) => { bag = bag.map(x => x.key === key ? { ...x, qty: x.qty + d } : x).filter(x => x.qty > 0); renderBag(); };
-
-    function renderBag() {
-      const count = bag.reduce((s, x) => s + x.qty, 0), total = bag.reduce((s, x) => s + x.price * x.qty, 0);
-      byId("bagCount").textContent = count; byId("bagTotal").textContent = `₹${total}`;
-      byId("shipNote").textContent = total >= CONFIG.freeShipAbove ? "Free shipping unlocked." : `Add ₹${CONFIG.freeShipAbove - total} more for free shipping.`;
-      byId("bagList").innerHTML = bag.length ? bag.map(x => `<div class="bag-row"><div><div style="font-family:var(--serif);font-size:15px;">${x.name}</div><small style="color:var(--muted);">${x.sz} • ₹${x.price * x.qty}</small></div><div class="qty"><button type="button" onclick="chgQty('${x.key}',-1)">−</button><span>${x.qty}</span><button type="button" onclick="chgQty('${x.key}',1)">+</button></div></div>`).join("") : `<p class="note">Your bag is empty.</p>`;
-    }
-
-    window.printBill = (invNo) => {
-      const o = getOrders().find(x => x.invNo === invNo); if (!o) return;
-      const rows = o.items.map(i => `<tr><td>${i.name} (${i.sz})</td><td>${i.qty}</td><td>₹${i.price * i.qty}</td></tr>`).join("");
-      const w = window.open("", "_blank", "width=620,height=740");
-      w.document.write(`<html><body style="font-family:Poppins,sans-serif;padding:28px;"><h2>${CONFIG.brand}</h2><p>Invoice: ${o.invNo} • ${o.at} • UTR: ${o.utr}</p><p><strong>${o.name}</strong> (${o.phone})<br>${o.addr}</p><table border="1" cellspacing="0" cellpadding="8" width="100%" style="border-collapse:collapse;"><tr><th>Item</th><th>Qty</th><th>Amount</th></tr>${rows}</table><h3>Total: ₹${o.total}</h3><script>window.print();<\/script></body></html>`);
-      w.document.close();
-    };
-
-    /* Interactive Thermal Receipt Printer Controller */
-    let rpState = { phase: "idle", invNo: "", timer: null, dragging: false, sx: 0, sy: 0 };
-    function launchReceiptPrinter(rec) {
-      const wrap = byId("receiptPrinter"), mach = byId("rpMachine"), paper = byId("rpPaperWrap");
-      clearInterval(rpState.timer);
-      rpState = { phase: "printing", invNo: rec.invNo, timer: null, dragging: false, sx: 0, sy: 0 };
-      wrap.classList.remove("torn");
-      wrap.classList.add("open");
-      mach.classList.add("printing");
-      byId("rpScreenTotal").textContent = `₹${rec.total}`;
-      byId("rpStatusText").textContent = "Printing...";
-      byId("rpActionBtn").textContent = "Printing...";
-
-      const seed = [...rec.invNo].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 9973, 7);
-      const bars = Array.from({ length: 55 }, (_, i) => `<rect x="${i * 4}" width="${[1.3, 2.6, 1.3, 3.2, 0, 2][(i * 13 + seed + ((i * i) % 7)) % 6]}" height="30" fill="#2A2926"/>`).join("");
-      const itemsHtml = rec.items.map(i => `<div class="rp-row"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${i.qty}× ${i.name}</span><span>₹${i.price * i.qty}</span></div>`).join("");
-      byId("rpPaperContent").innerHTML = `
-        <div style="text-align:center;font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:0.05em;">${CONFIG.brand}</div>
-        <div style="text-align:center;font-size:10.5px;">New Delhi, India</div>
-        <div class="rp-rule"></div>
-        <div class="rp-row"><span>${rec.invNo}</span><span>UPI • UTR</span></div>
-        <div>${rec.at} • ${rec.name}</div>
-        <div>UTR: ${rec.utr}</div>
-        <div class="rp-rule"></div>
-        ${itemsHtml}
-        <div class="rp-rule"></div>
-        <div class="rp-row"><span>Shipping</span><span>FREE</span></div>
-        <div class="rp-row" style="margin-top:4px;font-size:15px;font-weight:700;"><span>Total Paid</span><span>₹${rec.total}</span></div>
-        <svg viewBox="0 0 220 30" preserveAspectRatio="none" style="margin-top:12px;height:30px;width:100%;">${bars}</svg>
-        <div style="margin-top:6px;text-align:center;font-size:10.5px;">18K Anti-Tarnish • Thank you!</div>
-      `;
-      byId("rpFootBtns").innerHTML = `<button type="button" class="btn-ghost btn-sm" onclick="printBill('${rec.invNo}')">Print / Save PDF</button>`;
-
-      // Step-by-step motor feed animation
-      let step = 0, steps = 16;
-      paper.style.transition = "transform 110ms cubic-bezier(0.22, 1, 0.36, 1)";
-      paper.style.transform = "translate(0px, -100%) rotate(0deg)";
-      rpState.timer = setInterval(() => {
-        step++;
-        const pct = -100 + (step / steps) * 100;
-        paper.style.transform = `translate(0px, ${pct.toFixed(1)}%) rotate(0deg)`;
-        if (step >= steps) {
-          clearInterval(rpState.timer);
-          rpState.phase = "printed";
-          mach.classList.remove("printing");
-          byId("rpStatusText").textContent = "Pull to tear";
-          byId("rpActionBtn").textContent = "Tear Off Receipt";
-          if ("vibrate" in navigator) navigator.vibrate?.(12);
-        }
-      }, 125);
-    }
-
-    function tearReceiptPaper() {
-      if (rpState.phase !== "printed") return;
-      rpState.phase = "torn";
-      const wrap = byId("receiptPrinter"), paper = byId("rpPaperWrap");
-      wrap.classList.add("torn");
-      byId("rpStatusText").textContent = "Thank you";
-      byId("rpActionBtn").textContent = "Print Invoice";
-      paper.style.transition = "transform 480ms cubic-bezier(0.18, 1.32, 0.32, 1)";
-      paper.style.transform = "translate(0px, 26px) rotate(-2deg)";
-      if ("vibrate" in navigator) navigator.vibrate?.([8, 14, 12]);
-    }
-
-    byId("rpActionBtn").onclick = () => {
-      if (rpState.phase === "printed") tearReceiptPaper();
-      else if (rpState.phase === "torn" && rpState.invNo) printBill(rpState.invNo);
-    };
-
-    const rpPaperEl = byId("rpPaperWrap");
-    rpPaperEl.onpointerdown = (e) => {
-      if (rpState.phase !== "printed" && rpState.phase !== "torn") return;
-      rpPaperEl.setPointerCapture(e.pointerId);
-      rpState.dragging = true; rpState.sx = e.clientX; rpState.sy = e.clientY;
-      rpPaperEl.style.transition = "none";
-    };
-    rpPaperEl.onpointermove = (e) => {
-      if (!rpState.dragging) return;
-      const dx = e.clientX - rpState.sx, dy = e.clientY - rpState.sy;
-      if (rpState.phase === "printed") {
-        const pull = dy < 0 ? dy * 0.06 : dy * 0.28;
-        const rot = Math.max(-2.5, Math.min(2.5, -dx * 0.015));
-        rpPaperEl.style.transform = `translate(${(dx * 0.04).toFixed(1)}px, ${pull.toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`;
-        if (dy > 68) { rpState.dragging = false; tearReceiptPaper(); }
-      } else if (rpState.phase === "torn") {
-        const rot = Math.max(-8, Math.min(8, dx * 0.035));
-        rpPaperEl.style.transform = `translate(${dx.toFixed(1)}px, ${(26 + dy).toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`;
-      }
-    };
-    rpPaperEl.onpointerup = () => {
-      if (!rpState.dragging) return;
-      rpState.dragging = false;
-      rpPaperEl.style.transition = "transform 420ms cubic-bezier(0.18, 1.32, 0.32, 1)";
-      rpPaperEl.style.transform = rpState.phase === "torn" ? "translate(0px, 26px) rotate(-2deg)" : "translate(0px, 0px) rotate(0deg)";
-    };
-
-    byId("orderForm").onsubmit = (e) => {
-      e.preventDefault(); if (!bag.length) return alert("Pehle bag mein koi item add karein.");
-      const invNo = `${CONFIG.prefix}-${Date.now().toString().slice(-6)}`;
-      const total = bag.reduce((s, x) => s + x.price * x.qty, 0);
-      const rec = { invNo, name: cName.value.trim(), phone: cPhone.value.trim(), addr: cAddr.value.trim(), utr: cUtr.value.trim(), status: "Paid", total, at: new Date().toLocaleDateString(), items: [...bag] };
-      const saved = JSON.parse(localStorage.getItem(CONFIG.storageKey) || "[]");
-      saved.unshift(rec); localStorage.setItem(CONFIG.storageKey, JSON.stringify(saved));
-      bag = []; renderBag(); e.target.reset();
-      launchReceiptPrinter(rec);
-      if (byId("salesSection").classList.contains("open")) renderSales();
-    };
-
-    window.setOrderStatus = (invNo, st) => {
-      const saved = JSON.parse(localStorage.getItem(CONFIG.storageKey) || "[]"), i = saved.findIndex(x => x.invNo === invNo);
-      if (i > -1) { saved[i].status = st; localStorage.setItem(CONFIG.storageKey, JSON.stringify(saved)); }
-      else { const s = SEED_ORDERS.find(x => x.invNo === invNo); if (s) s.status = st; }
-      renderSales();
-    };
-
-    function renderSales() {
-      const orders = getOrders(), rev = orders.reduce((s, o) => s + o.total, 0), units = orders.reduce((s, o) => s + o.items.reduce((a, b) => a + b.qty, 0), 0);
-      const openOrd = orders.filter(o => o.status !== "Delivered").length, aov = orders.length ? Math.round(rev / orders.length) : 0;
-      byId("kpiCards").innerHTML = `<div class="kpi dark"><small>Revenue</small><strong>₹${rev.toLocaleString("en-IN")}</strong></div><div class="kpi"><small>Orders</small><strong>${orders.length}</strong></div><div class="kpi"><small>Pieces Sold</small><strong>${units}</strong></div><div class="kpi"><small>Avg / Open</small><strong>₹${aov} • ${openOrd}</strong></div>`;
-      const byPiece = PRODUCTS.map(p => ({ id: p.id.toUpperCase(), val: orders.reduce((s, o) => s + o.items.filter(i => i.name === p.name).reduce((a, b) => a + b.price * b.qty, 0), 0) }));
-      const maxVal = Math.max(1, ...byPiece.map(x => x.val));
-      byId("revBars").innerHTML = byPiece.map(x => `<div class="bar-col"><small style="font-size:10px;">₹${x.val}</small><div class="bar" style="height:${Math.max(10, Math.round((x.val / maxVal) * 105))}px"></div><small style="font-size:10px;color:var(--muted);">${x.id}</small></div>`).join("");
-      byId("orderRows").innerHTML = orders.map(o => `<tr><td><strong>${o.invNo}</strong></td><td>${o.name}</td><td>${o.items.map(i => `${i.name} ×${i.qty}`).join(", ")}</td><td>${o.utr}</td><td><strong>₹${o.total}</strong></td><td><select onchange="setOrderStatus('${o.invNo}',this.value)">${["Paid","Packed","Shipped","Delivered"].map(s => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select></td><td><button type="button" class="btn-ghost btn-sm" onclick="printBill('${o.invNo}')">Bill</button></td></tr>`).join("");
-    }
-
-    byId("exportCsv").onclick = () => {
-      const csv = ["Invoice,Date,Customer,Phone,Address,UTR,Status,Total", ...getOrders().map(o => `"${o.invNo}","${o.at}","${o.name}","${o.phone}","${o.addr}","${o.utr}","${o.status}",${o.total}`)].join("\n");
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = `${CONFIG.brand}-orders.csv`; a.click();
-    };
-
-    function renderPhotos() {
-      const list = [{ label: "Logo", key: "logo" }, { label: "Paytm QR", key: "qr" }, ...PRODUCTS.map(p => ({ label: p.name, key: p.id }))];
-      byId("photoRows").innerHTML = list.map(r => `<div class="photo-row"><span>${r.label}</span><input type="file" accept="image/*" data-k="${r.key}" /></div>`).join("");
-      byId("photoRows").querySelectorAll("input").forEach(inp => inp.onchange = (e) => {
-        const f = e.target.files?.[0]; if (!f) return; const rd = new FileReader();
-        rd.onload = () => { if (inp.dataset.k === "logo") logoSrc = rd.result; else if (inp.dataset.k === "qr") qrSrc = rd.result; else PRODUCTS.find(p => p.id === inp.dataset.k).img = rd.result; renderBrand(); renderGrid(); };
-        rd.readAsDataURL(f);
-      });
-    }
-
-    byId("saveHtmlBtn").onclick = () => {
-      const clone = document.documentElement.cloneNode(true);
-      clone.querySelectorAll(".overlay").forEach(el => el.classList.remove("open"));
-      const sc = clone.querySelector("#appScript");
-      sc.textContent = sc.textContent.replace(/const PRODUCTS = \[[\s\S]*?\];/, `const PRODUCTS = ${JSON.stringify(PRODUCTS)};`).replace(/let logoSrc = .*?;/, `let logoSrc = ${JSON.stringify(logoSrc)}, qrSrc = ${JSON.stringify(qrSrc)}, activeCat = "All", queryText = "", onlySaved = false, bag = [];`);
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["<!doctype html>\n" + clone.outerHTML], { type: "text/html" })); a.download = "index.html"; a.click();
-    };
-
-    byId("searchInput").oninput = (e) => { queryText = e.target.value; renderGrid(); };
-    byId("wishFilterBtn").onclick = () => { onlySaved = !onlySaved; updateWishBtn(); renderGrid(); };
-    byId("copyUpi").onclick = async () => { try { await navigator.clipboard.writeText(CONFIG.upi); } catch (_) {} byId("copyUpi").textContent = "Copied"; popEl(byId("copyUpi")); setTimeout(() => { byId("copyUpi").textContent = "Copy"; }, 1400); };
-    byId("toggleSales").onclick = () => { const s = byId("salesSection"); s.classList.toggle("open"); byId("toggleSales").classList.toggle("active"); if (s.classList.contains("open")) { renderSales(); s.scrollIntoView({ behavior: "smooth" }); } };
-    byId("hideSales").onclick = () => { byId("salesSection").classList.remove("open"); byId("toggleSales").classList.remove("active"); };
-    byId("heroQr").onclick = () => byId("bagOverlay").classList.add("open");
-    byId("openBag").onclick = () => byId("bagOverlay").classList.add("open");
-    byId("closeBag").onclick = () => byId("bagOverlay").classList.remove("open");
-    byId("openPhotos").onclick = () => { renderPhotos(); byId("photoOverlay").classList.add("open"); };
-    byId("closePhotos").onclick = () => byId("photoOverlay").classList.remove("open");
-    byId("qvOverlay").onclick = (e) => { if (e.target.id === "qvOverlay") byId("qvOverlay").classList.remove("open"); };
-
-    renderBrand(); renderTabs(); renderGrid(); renderGifts(); renderBag();
+    render();
+    updateBagUI();
   </script>
-</body>
-</html> <!-- Alishora Keepsake Pouch Animation (Connected to #openBag) -->
-<style>
-  #alishora-pouch-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(36, 16, 22, 0.65);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 99999;
-    perspective: 1000px;
-  }
-  #alishora-pouch-overlay .pouch-stage {
-    position: relative;
-    width: 280px;
-    height: 340px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
-  }
-  #alishora-pouch-overlay .falling-jewel {
-    position: absolute;
-    top: -30px;
-    left: 50%;
-    width: 85px;
-    height: 85px;
-    object-fit: cover;
-    border-radius: 14px;
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
-    transform: translateX(-50%) scale(1) rotate(-8deg);
-    opacity: 0;
-    z-index: 2;
-  }
-  #alishora-pouch-overlay .pouch-back-svg {
-    position: absolute;
-    bottom: 10px;
-    width: 250px;
-    height: 270px;
-    z-index: 1;
-  }
-  #alishora-pouch-overlay .pouch-front-svg {
-    position: absolute;
-    bottom: 10px;
-    width: 250px;
-    height: 270px;
-    z-index: 3;
-    filter: drop-shadow(0 20px 26px rgba(45, 18, 27, 0.35));
-    transition: transform 0.45s ease;
-  }
-  #alishora-pouch-overlay .drop-in {
-    animation: alishoraNaturalDrop 0.9s cubic-bezier(0.25, 0.9, 0.35, 1) forwards;
-  }
-  @keyframes alishoraNaturalDrop {
-    0%   { top: -30px; opacity: 0.9; transform: translateX(-50%) scale(1.05) rotate(-8deg); filter: brightness(1); }
-    50%  { top: 60px;  opacity: 1;   transform: translateX(-50%) scale(0.85) rotate(2deg);  filter: brightness(0.9); }
-    85%  { top: 110px; opacity: 0.8; transform: translateX(-50%) scale(0.68) rotate(0deg);  filter: brightness(0.4); }
-    100% { top: 145px; opacity: 0;   transform: translateX(-50%) scale(0.4)  rotate(0deg);  filter: brightness(0.1); }
-  }
-  #alishora-pouch-overlay.pouch-cinched .pouch-front-svg,
-  #alishora-pouch-overlay.pouch-cinched .pouch-back-svg { transform: scaleX(0.86) scaleY(1.02); }
-  #alishora-pouch-overlay.pouch-cinched #dori-left { transform: translate(-14px, 12px) rotate(14deg); }
-  #alishora-pouch-overlay.pouch-cinched #dori-right { transform: translate(14px, 12px) rotate(-14deg); }
-  #alishora-pouch-overlay.pouch-cinched #pouch-neck { transform: scaleX(0.6); transform-origin: center; }
-  #alishora-pouch-overlay #dori-left,
-  #alishora-pouch-overlay #dori-right,
-  #alishora-pouch-overlay #pouch-neck { transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1); }
-</style>
-
-<div id="alishora-pouch-overlay" aria-hidden="true">
-  <div class="pouch-stage" id="pouch-stage">
-    <svg class="pouch-back-svg" viewBox="0 0 260 280" fill="none">
-      <path d="M58 64 C85 46, 175 46, 202 64 L194 95 L66 95 Z" fill="#985c6d" stroke="#d4b46a" stroke-width="1.2"/>
-    </svg>
-
-    <img id="pouch-jewel-img" class="falling-jewel" src="" alt="Jewellery" />
-
-    <svg class="pouch-front-svg" viewBox="0 0 260 280" fill="none">
-      <defs>
-        <radialGradient id="blushVelvetGrad" cx="35%" cy="28%" r="78%">
-          <stop offset="0%" stop-color="#f8e3e8" />
-          <stop offset="58%" stop-color="#e5b8c5" />
-          <stop offset="100%" stop-color="#c38798" />
-        </radialGradient>
-        <linearGradient id="champagneGold" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#b89342" />
-          <stop offset="50%" stop-color="#f4df9e" />
-          <stop offset="100%" stop-color="#b89342" />
-        </linearGradient>
-      </defs>
-
-      <g id="pouch-neck">
-        <path d="M62 56 Q78 44 92 56 Q108 42 130 56 Q152 42 168 56 Q182 44 198 56 L190 84 L70 84 Z"
-              fill="#dca8b7" stroke="#c89e46" stroke-width="1.2"/>
-      </g>
-
-      <path d="M70 82
-               C62 105, 34 148, 38 196
-               C42 244, 82 266, 130 266
-               C178 266, 218 244, 222 196
-               C226 148, 198 105, 190 82
-               Z"
-            fill="url(#blushVelvetGrad)" stroke="url(#champagneGold)" stroke-width="1.6"/>
-
-      <path d="M92 86 C86 135, 76 185, 86 248" stroke="#b6788a" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
-      <path d="M168 86 C174 135, 184 185, 174 248" stroke="#b6788a" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
-      <path d="M130 88 C128 140, 132 195, 130 256" stroke="#fff3f6" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
-
-      <path d="M67 84 Q130 94 193 84" stroke="url(#champagneGold)" stroke-width="4.5" stroke-linecap="round"/>
-
-      <g id="dori-left">
-        <path d="M68 84 Q42 108 36 140" stroke="url(#champagneGold)" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <circle cx="36" cy="142" r="4.5" fill="#d4b46a"/>
-        <path d="M36 146 L31 162 M36 146 L36 164 M36 146 L41 162" stroke="#b89342" stroke-width="1.8" stroke-linecap="round"/>
-      </g>
-
-      <g id="dori-right">
-        <path d="M192 84 Q218 108 224 140" stroke="url(#champagneGold)" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <circle cx="224" cy="142" r="4.5" fill="#d4b46a"/>
-        <path d="M224 146 L219 162 M224 146 L224 164 M224 146 L229 162" stroke="#b89342" stroke-width="1.8" stroke-linecap="round"/>
-      </g>
-
-      <circle cx="130" cy="140" r="18" stroke="#b89342" stroke-width="1.5" stroke-dasharray="2,2"/>
-      <text x="130" y="146" text-anchor="middle" fill="#8f6823" font-family="Georgia, serif" font-size="16" font-weight="bold">AJ</text>
-      <text x="130" y="184" text-anchor="middle" fill="#8f6823" font-family="Georgia, serif" font-size="17" font-weight="bold" letter-spacing="3.5">ALISHORA</text>
-      <text x="130" y="202" text-anchor="middle" fill="#a67c32" font-family="Georgia, serif" font-size="11" font-weight="bold" letter-spacing="2">JEWELS</text>
-      <text x="130" y="220" text-anchor="middle" fill="#c38798" font-family="Georgia, serif" font-size="7.5" letter-spacing="1.5">KEEPSAKE POUCH</text>
-    </svg>
-  </div>
-</div>
-
-<script>
-  (function () {
-    let isPlaying = false;
-
-    window.playAlishoraPouchAnimation = function (jewelImgSrc) {
-      const overlay = document.getElementById('alishora-pouch-overlay');
-      const stage = document.getElementById('pouch-stage');
-      const jewel = document.getElementById('pouch-jewel-img');
-      const cartEl = document.getElementById('openBag');
-      if (!overlay || !stage || !jewel || isPlaying) return;
-
-      isPlaying = true;
-      overlay.classList.remove('pouch-cinched');
-      stage.style.transform = 'translate(0, 0) scale(1)';
-      stage.style.opacity = '1';
-      jewel.classList.remove('drop-in');
-      jewel.src = jewelImgSrc || (document.getElementById('heroImg')?.src || '');
-
-      overlay.style.display = 'flex';
-      requestAnimationFrame(() => jewel.classList.add('drop-in'));
-
-      setTimeout(() => overlay.classList.add('pouch-cinched'), 780);
-
-      setTimeout(() => {
-        if (cartEl) {
-          const c = cartEl.getBoundingClientRect();
-          const s = stage.getBoundingClientRect();
-          const dx = (c.left + c.width / 2) - (s.left + s.width / 2);
-          const dy = (c.top + c.height / 2) - (s.top + s.height / 2);
-          stage.style.transform = `translate(${dx}px, ${dy}px) scale(0.1) rotate(14deg)`;
-        }
-        stage.style.opacity = '0';
-      }, 1450);
-
-      setTimeout(() => {
-        overlay.style.display = 'none';
-        overlay.classList.remove('pouch-cinched');
-        isPlaying = false;
-        if (cartEl) {
-          cartEl.classList.remove('feedback-pop');
-          void cartEl.offsetWidth;
-          cartEl.classList.add('feedback-pop');
-        }
-      }, 2250);
-    };
-
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('button');
-      if (!btn) return;
-      const txt = (btn.textContent || '').toLowerCase();
-      if (txt.includes('add') || txt.includes('bag')) {
-        if (btn.id === 'openBag' || btn.id === 'closeBag') return;
-        const card = btn.closest('.card, .gift-card, .qv-grid');
-        const img = card ? card.querySelector('img') : document.getElementById('heroImg');
-        window.playAlishoraPouchAnimation(img ? (img.currentSrc || img.src) : '');
-      }
-    }, true);
-  })();
-</script>
-<script>
-(function(){
-  const bag = document.getElementById('bagOverlay');
-  if(!bag) return;
-  let allow = false, until = 0;
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('button,a');
-    if(!b) return;
-    if(b.id === 'openBag' || b.id === 'heroQr'){ allow = true; until = 0; return; }
-    if(/add to (bag|cart)/i.test(b.textContent || '')){ allow = false; until = Date.now() + 2500; bag.classList.remove('open'); }
-  }, true);
-  new MutationObserver(() => {
-    if(!allow && Date.now() < until) bag.classList.remove('open');
-  }).observe(bag, { attributes: true, attributeFilter: ['class'] });
-})();
-</script>
 </body>
 </html>
