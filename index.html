@@ -1,4 +1,4 @@
- <!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -39,19 +39,27 @@
     .sec { padding: 48px 0; border-bottom: 1px solid var(--line); }
     .sec-title { font-family: var(--serif); font-size: 32px; text-align: center; margin: 0 0 8px; }
     .sec-sub { text-align: center; color: var(--muted); font-size: 13.5px; margin: 0 0 26px; }
-    .controls { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 24px; }
-    .search { width: 100%; max-width: 420px; padding: 11px 16px; border-radius: 999px; border: 1px solid var(--line); background: #FFF; font-size: 13.5px; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-    .tab { background: #FFF; border: 1px solid var(--line); padding: 8px 15px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+    /* Purana Collection Controls & Cards */
+    .controls { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search { width: 100%; max-width: 440px; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line); background: #FFF; font-size: 13.5px; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+    .tab { background: #FFF; border: 1px solid var(--line); color: var(--ink); padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .tab.active { background: var(--espresso); color: #FFF; border-color: var(--espresso); }
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 16px rgba(28,25,23,0.04); }
-    .pic { width: 100%; aspect-ratio: 4/3.5; object-fit: cover; border-radius: 12px; background: #EFECE6; }
+    .pic-wrap { position: relative; overflow: hidden; border-radius: 12px; }
+    .pic { width: 100%; aspect-ratio: 4 / 3.6; object-fit: cover; border-radius: 12px; background: #EFECE6; display: block; }
+    .tag-chip { position: absolute; top: 10px; left: 10px; background: rgba(43,23,20,0.88); color: #F5EFEA; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
+    .wish-btn { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.92); border: 1px solid var(--line); cursor: pointer; display: grid; place-items: center; font-size: 15px; color: var(--muted); }
+    .wish-btn.liked { color: #BE123C; border-color: #FECDD3; background: #FFF1F2; }
     .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     .card h3 { font-family: var(--serif); font-size: 18px; margin: 0; }
-    .price { font-weight: 700; color: var(--espresso); }
+    .price { font-weight: 700; color: var(--espresso); white-space: nowrap; }
     .note { margin: 0; font-size: 12.5px; color: var(--muted); }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+    .size { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--cream); font-size: 12px; }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
     .btn, .btn-wa { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; text-decoration: none; border: none; }
     .btn { background: var(--espresso); color: #FFF; }
     .btn-wa { background: var(--accent); color: #FFF; }
@@ -101,9 +109,12 @@
 
     <section class="sec" id="collection">
       <h2 class="sec-title">Curated Collection</h2>
-      <p class="sec-sub">Add pieces to your pouch and keep browsing—open your bag whenever you're ready.</p>
+      <p class="sec-sub">Click any photo for details, save favourites with ♡, or add straight to your bag.</p>
       <div class="controls">
-        <input class="search" id="searchInput" type="search" placeholder="Search jewellery, e.g. butterfly, heart, bangle..." />
+        <div class="search-row">
+          <input class="search" id="searchInput" type="search" placeholder="Search jewellery, e.g. heart, bangle, clover..." />
+          <button type="button" class="tab" id="wishFilterBtn">Saved (0)</button>
+        </div>
         <div class="tabs" id="catTabs"></div>
       </div>
       <div class="grid" id="grid"></div>
@@ -117,10 +128,8 @@
 
   <footer>© 2027 alishorajewels • New Delhi, India</footer>
 
-  <!-- Pouch Toast -->
   <div class="pouch-toast" id="pouchToast"><span>👝</span><span id="pouchMsg">Added to keepsake pouch</span></div>
 
-  <!-- Bag Drawer -->
   <div class="overlay" id="bagOverlay">
     <aside class="drawer">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -138,15 +147,15 @@
   <script>
     const WA_NUMBER = "919999999999"; // Apna WhatsApp number 91 ke saath daalein
     const PRODUCTS = [
-      { id: 1, name: "Butterfly Glow Necklace", cat: "Necklaces", price: 599, note: "18K champagne-gold snake chain", img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700&q=80" },
-      { id: 2, name: "Knotted Heart 4-Piece Set", cat: "Gift Sets", price: 1199, note: "Necklace, bracelet, ring & studs", img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700&q=80" },
-      { id: 3, name: "Crystal Luxe Bangle", cat: "Bracelets", price: 699, note: "Waterproof oval cuff clasp", img: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=700&q=80" },
-      { id: 4, name: "Lucky Clover Bracelet", cat: "Bracelets", price: 549, note: "Mother-of-pearl style gold clover", img: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700&q=80" },
-      { id: 5, name: "Dainty Gold Hoop Earrings", cat: "Earrings", price: 449, note: "Featherlight everyday huggies", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700&q=80" },
-      { id: 6, name: "Solitaire Minimal Ring", cat: "Rings", price: 399, note: "Tarnish-free stackable band", img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700&q=80" }
+      { id: 1, name: "Butterfly Glow Necklace", cat: "Necklaces", tag: "Bestseller", price: 599, note: "18K champagne-gold snake chain", sizes: ["Standard (16+2 in)", "Short (15 in)"], img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700&q=80" },
+      { id: 2, name: "Knotted Heart 4-Piece Set", cat: "Gift Sets", tag: "Gift Pick", price: 1199, note: "Necklace, bracelet, ring & studs", sizes: ["Free Size", "Adjustable"], img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700&q=80" },
+      { id: 3, name: "Crystal Luxe Bangle", cat: "Bracelets", tag: "Waterproof", price: 699, note: "Oval cuff clasp for daily wear", sizes: ["2.4", "2.6", "Adjustable"], img: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=700&q=80" },
+      { id: 4, name: "Lucky Clover Bracelet", cat: "Bracelets", tag: "Anti-Tarnish", price: 549, note: "Champagne-gold clover charm", sizes: ["Adjustable"], img: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700&q=80" },
+      { id: 5, name: "Dainty Gold Hoop Earrings", cat: "Earrings", tag: "Daily Wear", price: 449, note: "Featherlight huggie hoops", sizes: ["Standard"], img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700&q=80" },
+      { id: 6, name: "Solitaire Minimal Ring", cat: "Rings", tag: "Stackable", price: 399, note: "Hypoallergenic steel band", sizes: ["Size 6", "Size 7", "Adjustable"], img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700&q=80" }
     ];
 
-    let activeCat = "All", searchQuery = "", bag = [], toastTimer = null;
+    let activeCat = "All", searchQuery = "", wishOnly = false, bag = [], wish = [], toastTimer = null;
     const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
 
     function showPouch(name) {
@@ -157,18 +166,27 @@
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
     }
 
+    function toggleWish(id) {
+      wish = wish.includes(id) ? wish.filter(x => x !== id) : [...wish, id];
+      document.getElementById("wishFilterBtn").textContent = `Saved (${wish.length})`;
+      render();
+    }
+
     function addToBag(id) {
       const item = PRODUCTS.find(p => p.id === id);
       if (!item) return;
-      const found = bag.find(b => b.id === id);
+      const sel = document.getElementById(`size-${id}`);
+      const size = sel ? sel.value : (item.sizes?.[0] || "Standard");
+      const key = `${id}-${size}`;
+      const found = bag.find(b => b.key === key);
       if (found) found.qty += 1;
-      else bag.push({ ...item, qty: 1 });
+      else bag.push({ key, id, name: item.name, size, price: item.price, qty: 1 });
       updateBagUI();
-      showPouch(item.name); // Sirf pouch toast dikhega, bag drawer nahi khulega
+      showPouch(`${item.name} (${size})`);
     }
 
-    function changeQty(id, delta) {
-      const idx = bag.findIndex(b => b.id === id);
+    function changeQty(key, delta) {
+      const idx = bag.findIndex(b => b.key === key);
       if (idx === -1) return;
       bag[idx].qty += delta;
       if (bag[idx].qty <= 0) bag.splice(idx, 1);
@@ -182,28 +200,45 @@
       document.getElementById("bagTotal").textContent = `₹${total}`;
       const list = document.getElementById("bagList");
       list.innerHTML = bag.length
-        ? bag.map(i => `<div class="bag-row"><div><strong>${i.name}</strong><br><small>₹${i.price} × ${i.qty}</small></div><div class="qty"><button onclick="changeQty(${i.id},-1)">-</button><span>${i.qty}</span><button onclick="changeQty(${i.id},1)">+</button></div></div>`).join("")
+        ? bag.map(i => `<div class="bag-row"><div><strong>${i.name}</strong><br><small>${i.size} • ₹${i.price} × ${i.qty}</small></div><div class="qty"><button onclick="changeQty('${i.key}',-1)">-</button><span>${i.qty}</span><button onclick="changeQty('${i.key}',1)">+</button></div></div>`).join("")
         : `<p style="color:var(--muted);font-size:13px;">Your bag is empty.</p>`;
-      const msg = encodeURIComponent(`Hi alishorajewels! I want to order:\n` + bag.map(i => `• ${i.name} x${i.qty} (₹${i.price * i.qty})`).join("\n") + `\nTotal: ₹${total}`);
+      const msg = encodeURIComponent(`Hi alishorajewels! I want to order:\n` + bag.map(i => `• ${i.name} (${i.size}) x${i.qty} = ₹${i.price * i.qty}`).join("\n") + `\nTotal: ₹${total}`);
       document.getElementById("waCheckout").href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
     }
 
     function render() {
-      document.getElementById("catTabs").innerHTML = cats.map(c => `<button class="tab ${c === activeCat ? "active" : ""}" onclick="activeCat='${c}';render()">${c}</button>`).join("");
-      const filtered = PRODUCTS.filter(p => (activeCat === "All" || p.cat === activeCat) && p.name.toLowerCase().includes(searchQuery.toLowerCase()));
-      document.getElementById("grid").innerHTML = filtered.map(p => `
+      document.getElementById("catTabs").innerHTML = cats.map(c => `<button type="button" class="tab ${c === activeCat ? "active" : ""}" onclick="activeCat='${c}';render()">${c}</button>`).join("");
+      const filtered = PRODUCTS.filter(p =>
+        (activeCat === "All" || p.cat === activeCat) &&
+        (!wishOnly || wish.includes(p.id)) &&
+        p.name.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+      document.getElementById("grid").innerHTML = filtered.map(p => {
+        const liked = wish.includes(p.id);
+        return `
         <article class="card">
-          <img class="pic" src="${p.img}" alt="${p.name}" />
+          <div class="pic-wrap">
+            <img class="pic" src="${p.img}" alt="${p.name}" />
+            <span class="tag-chip">${p.tag}</span>
+            <button type="button" class="wish-btn ${liked ? "liked" : ""}" onclick="toggleWish(${p.id})" aria-label="Save">${liked ? "♥" : "♡"}</button>
+          </div>
           <div class="card-top"><h3>${p.name}</h3><span class="price">₹${p.price}</span></div>
           <p class="note">${p.note}</p>
-          <div class="actions">
+          <select class="size" id="size-${p.id}">${p.sizes.map(s => `<option>${s}</option>`).join("")}</select>
+          <div class="card-actions">
             <button type="button" class="btn" onclick="addToBag(${p.id})">Add to Bag</button>
             <a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hi! I want to order ' + p.name + ' (₹' + p.price + ')')}">WhatsApp</a>
           </div>
-        </article>`).join("");
+        </article>`;
+      }).join("");
     }
 
     document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; render(); });
+    document.getElementById("wishFilterBtn").onclick = function () {
+      wishOnly = !wishOnly;
+      this.classList.toggle("active", wishOnly);
+      render();
+    };
     document.getElementById("openBag").onclick = () => document.getElementById("bagOverlay").classList.add("open");
     document.getElementById("closeBag").onclick = () => document.getElementById("bagOverlay").classList.remove("open");
     document.getElementById("bagOverlay").onclick = e => { if (e.target.id === "bagOverlay") e.target.classList.remove("open"); };
