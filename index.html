@@ -10,6 +10,7 @@
   <style>
     :root {
       --cream: #FAF6F0;
+      --cream-alt: #F3ECE1;
       --card: #FFFFFF;
       --espresso: #2B1714;
       --ink: #1C1917;
@@ -21,79 +22,120 @@
       --serif: "Playfair Display", Georgia, serif;
       --sans: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, monospace;
-      --ease-io: cubic-bezier(0.45, 0, 0.55, 1);
+
+      /* 6. Slow in / Slow out & 9. Snappy timing */
+      --io: cubic-bezier(0.45, 0, 0.55, 1);
       --silk: cubic-bezier(0.22, 1, 0.36, 1);
-      --snap: cubic-bezier(0.18, 1.32, 0.32, 1);
+      --snap: cubic-bezier(0.18, 1.38, 0.3, 1);
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-variant-numeric: tabular-nums; overflow-x: hidden; }
 
+    /* 4. Pose to pose */
     @keyframes poseIn {
-      0% { opacity: 0; transform: translate3d(10px, 16px, 0) scale(0.97); }
+      0% { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); }
+      65% { opacity: 1; transform: translate3d(0, -3px, 0) scale(1.01); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
-    @keyframes sparkFloat {
+    /* 7. Moving in arcs */
+    @keyframes arcLift {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      45% { transform: translate3d(-5px, -8px, 0) rotate(-2deg) scale(1.04); }
+      100% { transform: translate3d(-2px, -5px, 0) rotate(-1deg) scale(1.03); }
+    }
+    /* 5. Follow through */
+    @keyframes sparkFollow {
       0%, 100% { opacity: 0.4; transform: scale(0.85) rotate(0deg); }
-      50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+      50% { opacity: 1; transform: scale(1.25) rotate(180deg); }
+    }
+    /* 1. Squash & stretch + 10. Exaggerated feedback */
+    @keyframes exFeedback {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(182, 141, 64, 0.72); }
+      30% { transform: scaleX(1.18) scaleY(0.8); }
+      65% { transform: scaleX(0.93) scaleY(1.1); box-shadow: 0 0 0 16px rgba(182, 141, 64, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(182, 141, 64, 0); }
     }
     @keyframes printerHum {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(0.8px); }
+      50% { transform: translateY(1px); }
     }
 
     .announce { background: var(--espresso); color: #F5EFEA; text-align: center; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; padding: 9px 14px; border-bottom: 1px solid rgba(226, 192, 125, 0.3); }
-    header.hdr { position: sticky; top: 0; z-index: 40; background: rgba(250,246,240,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-    .hdr-inner { max-width: 1200px; margin: 0 auto; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+    header.hdr { position: sticky; top: 0; z-index: 40; background: rgba(250, 246, 240, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .hdr-inner { max-width: 1200px; margin: 0 auto; padding: 13px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
     .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--gold); }
-    .brand-name { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+    .brand-logo { width: 38px; height: 38px; transition: transform 280ms var(--snap); }
+    .brand:hover .brand-logo { transform: rotate(-8deg) scale(1.08); }
+    .brand-name { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
     .nav { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
     .nav-link, .nav-btn { background: none; border: none; padding: 4px 2px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
     .nav-link:hover, .nav-btn:hover { color: var(--gold); }
     #openBag { background: var(--espresso); color: #FFF; padding: 8px 15px; border-radius: 999px; }
 
     .wrap { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+    /* 2. Staging the focus */
     section.sec { padding: 54px 0; border-bottom: 1px solid var(--line); }
     .sec-title { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 40px); font-weight: 600; text-align: center; margin: 0 0 10px; }
     .sec-sub { text-align: center; color: var(--muted); font-size: 13.5px; max-width: 620px; margin: 0 auto 28px; }
 
-    .btn, .btn-ghost, .btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 18px; border-radius: 999px; cursor: pointer; text-decoration: none; transition: transform 160ms var(--snap); }
-    .btn:active, .btn-ghost:active, .btn-wa:active { transform: scale(0.96); }
+    /* 3. Anticipation wind-up + 1. Squash & stretch + 9. Snappy timing */
+    .btn, .btn-ghost, .btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 18px; border-radius: 999px; cursor: pointer; text-decoration: none; transition: transform 190ms var(--snap), background-color 220ms var(--io); }
+    .btn:hover, .btn-ghost:hover, .btn-wa:hover { transform: translateY(-2px); }
+    .btn:active, .btn-ghost:active, .btn-wa:active { transform: scaleX(1.14) scaleY(0.78) translateY(2px); transition-duration: 70ms; }
     .btn { background: var(--espresso); color: #FFF; border: 1px solid var(--espresso); }
     .btn-ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
     .btn-wa { background: var(--accent); color: #FFF; border: 1px solid var(--accent); }
     .btn-sm { padding: 7px 13px; font-size: 10px; }
 
-    /* Hero + Featured Box */
+    /* Hero */
     .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; padding: 48px 0 36px; }
     .pill { display: inline-block; border: 1px solid var(--gold-soft); background: #FFF; padding: 6px 14px; border-radius: 999px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--espresso); }
     .hero h1 { font-family: var(--serif); font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08; margin: 14px 0; }
     .hero p { color: var(--muted); line-height: 1.75; margin: 0 0 22px; max-width: 520px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .hero-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: 0 10px 28px rgba(28,25,23,0.06); position: relative; overflow: hidden; }
-    .hero-box img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 14px; background: #EFECE6; display: block; }
-    .hero-spark { position: absolute; top: 28px; right: 28px; color: var(--gold); font-size: 16px; pointer-events: none; animation: sparkFloat 3.2s var(--ease-io) infinite; }
+    .hero-box img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 14px; background: #EFECE6; display: block; transition: transform 480ms var(--silk); }
+    .hero-box:hover img { animation: arcLift 620ms var(--silk) forwards; }
+    .hero-spark { position: absolute; top: 28px; right: 28px; color: var(--gold); font-size: 18px; pointer-events: none; animation: sparkFollow 3s var(--io) infinite; }
     .hero-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12.5px; font-weight: 600; }
 
     /* Trust Ribbon */
     .trust-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 18px 0 36px; border-bottom: 1px solid var(--line); }
-    .trust-pill { background: var(--card); border: 1px solid var(--gold-soft); border-radius: 14px; padding: 12px 14px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--espresso); }
+    .trust-pill { background: var(--card); border: 1px solid var(--gold-soft); border-radius: 14px; padding: 12px 14px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--espresso); transition: transform 240ms var(--snap); }
+    .trust-pill:hover { transform: translateY(-4px) scale(1.02); }
     .trust-pill small { display: block; font-weight: 400; color: var(--muted); font-size: 11px; margin-top: 2px; }
 
-    /* Controls & Grid */
+    /* Controls & Product Grid */
     .controls { display: flex; flex-direction: column; gap: 14px; margin-bottom: 26px; }
     .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .search { width: 100%; max-width: 440px; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13.5px; }
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
-    .tab { background: var(--card); border: 1px solid var(--line); color: var(--ink); padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .tab { background: var(--card); border: 1px solid var(--line); color: var(--ink); padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: transform 170ms var(--snap); }
+    .tab:active { transform: scaleX(1.12) scaleY(0.82); }
     .tab.active { background: var(--espresso); color: #FFF; border-color: var(--espresso); }
+
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 16px rgba(28,25,23,0.04); }
-    .pic-wrap { position: relative; cursor: pointer; overflow: hidden; border-radius: 12px; }
-    .pic { width: 100%; aspect-ratio: 4 / 3.6; object-fit: cover; border-radius: 12px; background: #EFECE6; display: block; }
-    .tag-chip { position: absolute; top: 10px; left: 10px; background: rgba(43,23,20,0.88); color: #F5EFEA; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
-    .wish-btn { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.92); border: 1px solid var(--line); cursor: pointer; display: grid; place-items: center; font-size: 15px; color: var(--muted); }
-    .wish-btn.liked { color: #BE123C; border-color: #FECDD3; background: #FFF1F2; }
+    .grid:hover .card:not(:hover) { opacity: 0.76; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px;
+      display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 16px rgba(28,25,23,0.04);
+      animation: poseIn 480ms var(--silk) both;
+      transition: transform 280ms var(--snap), border-color 220ms var(--io), opacity 220ms var(--io);
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--gold-soft); box-shadow: 0 14px 30px rgba(28,25,23,0.1); }
+    .pic-wrap { position: relative; cursor: pointer; overflow: hidden; border-radius: 12px; background: #F2EFE9; }
+    .pic { width: 100%; aspect-ratio: 4 / 3.6; object-fit: cover; display: block; transition: transform 480ms var(--silk); }
+    .card:hover .pic { animation: arcLift 600ms var(--silk) forwards; }
+    /* 8. Secondary action */
+    .tag-chip { position: absolute; top: 10px; left: 10px; background: rgba(43,23,20,0.88); color: #F5EFEA; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; transition: transform 260ms var(--snap); }
+    .card:hover .tag-chip { transform: translate(3px, 3px); }
+    .wish-btn { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.92); border: 1px solid var(--line); cursor: pointer; display: grid; place-items: center; font-size: 15px; color: var(--muted); transition: transform 220ms var(--snap); }
+    .wish-btn:hover { transform: scale(1.18) rotate(-10deg); }
+    .wish-btn.liked { color: #BE123C; border-color: #FECDD3; background: #FFF1F2; animation: exFeedback 420ms var(--snap); }
+
     .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
     .card h3 { font-family: var(--serif); font-size: 18px; margin: 0; }
     .price-box { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
@@ -103,15 +145,18 @@
     .note { margin: 0; font-size: 12.5px; color: var(--muted); }
     .size { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--cream); font-size: 12px; }
     .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+    .pop-feedback { animation: exFeedback 480ms var(--snap); }
 
     /* Gift Combos, Promise, Reviews, FAQ */
     .gift-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .gift-card { background: linear-gradient(135deg, #FFFFFF 0%, #F7EFE4 100%); border: 1px solid var(--gold-soft); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .gift-card { background: linear-gradient(135deg, #FFFFFF 0%, #F7EFE4 100%); border: 1px solid var(--gold-soft); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 260ms var(--snap); }
+    .gift-card:hover { transform: translateY(-4px); }
     .gift-badge { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
     .gift-card h3 { font-family: var(--serif); font-size: 22px; margin: 4px 0; }
     .gift-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
     .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .info-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; text-align: center; box-shadow: 0 6px 20px rgba(28,25,23,0.04); }
+    .info-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; text-align: center; box-shadow: 0 6px 20px rgba(28,25,23,0.04); transition: transform 240ms var(--snap); }
+    .info-card:hover { transform: translateY(-4px); }
     .info-card h3 { font-family: var(--serif); font-size: 18px; margin: 0 0 8px; }
     .info-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
     .stars { color: var(--gold); letter-spacing: 0.14em; margin-bottom: 10px; font-size: 13px; }
@@ -119,13 +164,11 @@
     .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
     details.faq-item { background: var(--card); border: 1px solid var(--line); border-left: 4px solid #9F4A54; border-radius: 14px; padding: 18px 22px; }
     details.faq-item summary { font-family: var(--serif); font-size: 17px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-    details.faq-item summary::after { content: "+"; font-family: var(--sans); font-size: 18px; color: var(--gold); }
-    details.faq-item[open] summary::after { content: "−"; }
-    details.faq-item p { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    details.faq-item p { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; animation: poseIn 260ms var(--silk) both; }
 
-    /* Sales Analytics + Bars */
+    /* Sales & Thermal Receipt Printer */
     #salesSection { display: none; padding: 40px 0; border-bottom: 1px solid var(--line); }
-    #salesSection.open { display: block; animation: poseIn 280ms var(--silk) both; }
+    #salesSection.open { display: block; animation: poseIn 300ms var(--silk) both; }
     .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
     .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
     .kpi.dark { background: var(--espresso); color: #FFF; }
@@ -139,20 +182,18 @@
     th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
     th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
 
-    /* Thermal Receipt Printer */
-    .rp-wrap { display: none; margin: 12px auto 24px; width: 100%; max-width: 340px; }
+    .rp-wrap { display: none; margin: 12px auto 12px; width: 100%; max-width: 340px; }
     .rp-wrap.open { display: block; animation: poseIn 280ms var(--silk) both; }
-    .rp-machine { position: relative; border-radius: 26px; padding: 16px 16px 32px; color: #F5EFEA; background: linear-gradient(180deg, #3D211D 0%, #2B1714 52%, #1D0F0D 100%); border: 1px solid rgba(226,192,125,0.35); }
+    .rp-machine { border-radius: 26px; padding: 16px; color: #F5EFEA; background: linear-gradient(180deg, #3D211D 0%, var(--espresso) 55%, #1D0F0D 100%); border: 1px solid rgba(226,192,125,0.35); }
     .rp-machine.printing { animation: printerHum 0.22s linear infinite; }
-    .rp-screen { display: flex; align-items: center; justify-content: space-between; height: 64px; border-radius: 16px; background: #140A08; padding: 0 16px; }
+    .rp-screen { display: flex; align-items: center; justify-content: space-between; height: 62px; border-radius: 16px; background: #140A08; padding: 0 16px; }
     .rp-total { font-size: 22px; font-weight: 600; color: #E2C07D; }
-    .rp-action { margin-top: 12px; width: 100%; height: 42px; border: none; border-radius: 13px; cursor: pointer; background: linear-gradient(180deg, #FFF9EE, #EFE0C2); color: var(--espresso); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .rp-action { margin-top: 12px; width: 100%; height: 42px; border: none; border-radius: 13px; cursor: pointer; background: linear-gradient(180deg, #FFF9EE, #EFE0C2); color: var(--espresso); font-weight: 700; font-size: 11.5px; text-transform: uppercase; }
     .rp-paper { background: linear-gradient(180deg, #F4EFE4, #FFFDF9 45%, #F7F2E7); padding: 18px 16px 22px; font-family: var(--mono); font-size: 11.5px; line-height: 18px; color: #2A2926; border-radius: 0 0 12px 12px; box-shadow: 0 12px 24px rgba(0,0,0,0.14); }
     .rp-rule { margin: 8px 0; border-top: 1px dashed rgba(42,41,38,0.35); }
     .rp-row { display: flex; justify-content: space-between; gap: 10px; }
-    .rp-foot-btns { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
 
-    /* Footer & Overlays */
+    /* Footer, Toast, Overlays */
     footer.ftr { background: var(--espresso); color: #F5EFEA; padding: 44px 0 34px; }
     .ftr-grid { max-width: 1200px; margin: 0 auto; padding: 0 22px 26px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; border-bottom: 1px solid rgba(255,255,255,0.14); }
     .ftr h3 { font-family: var(--serif); color: #E2C07D; margin: 0 0 10px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -161,26 +202,27 @@
     .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 45; background: var(--espresso); color: #F5EFEA; border: 1px solid var(--gold); padding: 11px 18px; border-radius: 999px; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
 
     .pouch-toast {
-      position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 120px) scale(0.92);
+      position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 120px) scale(0.9);
       background: var(--espresso); color: #F5EFEA; border: 1px solid var(--gold);
       padding: 12px 20px; border-radius: 999px; display: flex; align-items: center; gap: 10px;
       font-size: 12.5px; font-weight: 500; box-shadow: 0 14px 30px rgba(28,25,23,0.28);
       opacity: 0; pointer-events: none; z-index: 80;
-      transition: transform 320ms var(--silk), opacity 260ms ease;
+      transition: transform 320ms var(--snap), opacity 240ms var(--io);
     }
     .pouch-toast.show { transform: translate(-50%, 0) scale(1); opacity: 1; }
 
     .overlay { position: fixed; inset: 0; background: rgba(28,25,23,0.58); display: none; z-index: 70; }
     .overlay.open { display: flex; }
-    .drawer { margin-left: auto; width: min(440px, 100%); height: 100%; background: var(--cream); padding: 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
-    .modal { margin: auto; width: min(640px, calc(100% - 28px)); background: var(--cream); border-radius: 18px; padding: 24px; max-height: 90vh; overflow-y: auto; }
+    .drawer { margin-left: auto; width: min(440px, 100%); height: 100%; background: var(--cream); padding: 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; animation: poseIn 260ms var(--silk) both; }
+    .modal { margin: auto; width: min(640px, calc(100% - 28px)); background: var(--cream); border-radius: 18px; padding: 24px; max-height: 90vh; overflow-y: auto; animation: poseIn 260ms var(--silk) both; }
     .qv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
     .qv-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; background: #EFECE6; }
     .bag-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
     .qty { display: inline-flex; align-items: center; gap: 8px; }
-    .qty button { width: 26px; height: 26px; border: 1px solid var(--line); background: #FFF; border-radius: 6px; cursor: pointer; }
+    .qty button { width: 26px; height: 26px; border: 1px solid var(--line); background: #FFF; border-radius: 6px; cursor: pointer; transition: transform 140ms var(--snap); }
+    .qty button:active { transform: scale(0.8); }
     .qr-box { background: #FFF; border: 1px solid var(--gold-soft); border-radius: 14px; padding: 14px; text-align: center; display: grid; gap: 6px; }
-    .qr-box img { width: 150px; height: 150px; object-fit: contain; margin: 0 auto; border-radius: 10px; background: #FAF6F0; }
+    .qr-box img { width: 150px; height: 150px; object-fit: contain; margin: 0 auto; border-radius: 10px; background: var(--cream); }
     .form { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
     .form input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); background: #FFF; border-radius: 10px; font-size: 13px; }
     .photo-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
@@ -189,6 +231,9 @@
       .hero, .grid, .gift-grid, .cards-3, .kpis, .ftr-grid, .qv-grid { grid-template-columns: 1fr; }
       .trust-strip { grid-template-columns: repeat(2, 1fr); }
     }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -196,7 +241,14 @@
 
   <header class="hdr">
     <div class="hdr-inner">
-      <a href="#top" class="brand"><span id="logoSlot">✦</span><span class="brand-name" id="brandName"></span></a>
+      <a href="#top" class="brand">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" stroke="#B68D40" stroke-width="2.2" fill="#2B1714" />
+          <path d="M32 14L43 32L32 50L21 32L32 14Z" stroke="#E2C07D" stroke-width="2.2" fill="rgba(182,141,64,0.16)" />
+          <circle cx="32" cy="32" r="5" fill="#E2C07D" />
+        </svg>
+        <span class="brand-name" id="brandName"></span>
+      </a>
       <nav class="nav">
         <a href="#collection" class="nav-link">Collection</a>
         <a href="#gifts" class="nav-link">Gift Sets</a>
@@ -240,13 +292,10 @@
           <button type="button" class="rp-action" id="rpPrintBtn">Print Receipt</button>
         </div>
         <div class="rp-paper" id="rpPaper"></div>
-        <div class="rp-foot-btns">
-          <button type="button" class="btn-ghost btn-sm" id="rpCloseBtn">Hide Printer</button>
-        </div>
       </div>
     </section>
 
-    <!-- Hero + Showcase -->
+    <!-- Hero -->
     <section class="hero">
       <div>
         <span class="pill">Anti-Tarnish • Waterproof 18K PVD</span>
@@ -309,9 +358,9 @@
       <h2 class="sec-title">Customer Love</h2>
       <p class="sec-sub">Notes from buyers across India.</p>
       <div class="cards-3">
-        <article class="info-card"><div class="stars">★★★★★</div><p>“Butterfly Glow Necklace and Clover Set both look like fine jewellery.”</p><span class="rev-author">— Priya S., New Delhi</span></article>
-        <article class="info-card"><div class="stars">★★★★★</div><p>“The 4-piece heart set is effortless to gift and stays bright.”</p><span class="rev-author">— Ananya R., Mumbai</span></article>
-        <article class="info-card"><div class="stars">★★★★★</div><p>“Crystal Luxe Bangle still looks new after daily wear.”</p><span class="rev-author">— Sneha K., Bengaluru</span></article>
+        <article class="info-card"><div class="stars">★★★★★</div><p>“Butterfly Glow Necklace and Clover Set both look like fine jewellery.”</p><span class="rev-author">— Rizwana, New Delhi</span></article>
+        <article class="info-card"><div class="stars">★★★★★</div><p>“The 4-piece heart set is effortless to gift and stays bright.”</p><span class="rev-author">— Aaniya Akhtar, Delhi</span></article>
+        <article class="info-card"><div class="stars">★★★★★</div><p>“Crystal Luxe Bangle still looks new after daily wear.”</p><span class="rev-author">— Sajal, Mumbai</span></article>
       </div>
     </section>
 
@@ -328,9 +377,9 @@
 
   <footer class="ftr">
     <div class="ftr-grid">
-      <div><h3 id="footBrand"></h3><p style="margin:0;font-size:13px;opacity:0.85;">Golden &amp; champagne anti-tarnish jewellery crafted for everyday luxury.</p></div>
+      <div><h3 id="footBrand"></h3><p style="margin:0;font-size:13px;opacity:0.88;">Golden &amp; champagne anti-tarnish jewellery crafted for everyday luxury.</p></div>
       <div><h3>EXPLORE</h3><a href="#collection">Collection</a><a href="#gifts">Gift Combos</a><a href="#reviews">Customer Reviews</a><a href="#faq">Care &amp; FAQ</a></div>
-      <div><h3>UPI &amp; SUPPORT</h3><span id="footUpi" style="font-size:13px;opacity:0.9;"></span></div>
+      <div><h3>UPI &amp; SUPPORT</h3><span id="footUpi" style="font-size:13px;"></span></div>
     </div>
     <div class="ftr-base"><span id="footCopy"></span><span>NEW DELHI, INDIA</span></div>
   </footer>
@@ -382,13 +431,26 @@
 
   <script>
     const BRAND = { name: "alishorajewels", upi: "Alisha • alishanawab@ptyes", wa: "919899924458" };
+
+    // Dummy / placeholder SVG jewellery images (replace anytime via Swap Photos or GitHub upload)
+    const fakeJewelImg = (title, accent) => "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="700" height="630" viewBox="0 0 700 630">
+        <rect width="700" height="630" fill="#F3ECE1"/>
+        <circle cx="350" cy="285" r="165" fill="#FFFFFF" stroke="#B68D40" stroke-width="5"/>
+        <path d="M350 155 L445 285 L350 415 L255 285 Z" fill="#FAF6F0" stroke="${accent}" stroke-width="7"/>
+        <circle cx="350" cy="285" r="24" fill="${accent}"/>
+        <text x="350" y="520" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#2B1714">${title}</text>
+        <text x="350" y="556" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#5C534E">Dummy Preview • Replace Photo</text>
+      </svg>
+    `);
+
     const PRODUCTS = [
-      { id: 1, name: "Butterfly Glow Necklace", altName: "Golden Butterfly Elegance Necklace", cat: "Necklaces", tag: "Anti-Tarnish", price: 299, mrp: 499, note: "Anti-tarnish golden butterfly necklace for everyday wear", sizes: ["Standard", "Adjustable"], img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700&q=80" },
-      { id: 2, name: "Golden Clover Elegance Set", altName: "Necklace + Earring Combo", cat: "Sets", tag: "Combo Set", price: 399, mrp: 699, note: "Anti-tarnish golden clover necklace & earring combo", sizes: ["Standard", "Adjustable"], img: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700&q=80" },
-      { id: 3, name: "Golden Crystal Luxe Bangle", altName: "Golden Tone Stainless Steel Crystal Bangle", cat: "Bracelets", tag: "Stainless Steel", price: 249, mrp: 399, note: "Anti-tarnish golden crystal bangle for daily styling", sizes: ["2.4", "2.6", "Adjustable"], img: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=700&q=80" },
-      { id: 4, name: "Golden Heart Luxury 4-Piece Set", altName: "Golden Heart Jewellery Set", cat: "Sets", tag: "4-Piece Set", price: 499, mrp: 799, note: "Includes necklace, earring, hand bracelet & ring", sizes: ["Free Size", "Adjustable"], img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700&q=80" },
-      { id: 5, name: "Golden Black Stone Leaf Bracelet", altName: "Anti-Tarnish Leaf Bracelet", cat: "Bracelets", tag: "Anti-Tarnish", price: 299, mrp: 499, note: "Golden leaf bracelet accented with black stone", sizes: ["Adjustable"], img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700&q=80" },
-      { id: 6, name: "Golden Crystal Vine Bracelet", altName: "Anti-Tarnish Vine Bracelet", cat: "Bracelets", tag: "Anti-Tarnish", price: 249, mrp: 499, note: "Delicate golden crystal vine bracelet for effortless layering", sizes: ["Adjustable"], img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700&q=80" }
+      { id: 1, name: "Butterfly Glow Necklace", altName: "Golden Butterfly Elegance Necklace", cat: "Necklaces", tag: "Anti-Tarnish", price: 299, mrp: 499, note: "Anti-tarnish golden butterfly necklace for everyday wear", sizes: ["Standard", "Adjustable"], img: fakeJewelImg("Butterfly Glow Necklace", "#B68D40") },
+      { id: 2, name: "Golden Clover Elegance Set", altName: "Necklace + Earring Combo", cat: "Sets", tag: "Combo Set", price: 399, mrp: 699, note: "Anti-tarnish golden clover necklace & earring combo", sizes: ["Standard", "Adjustable"], img: fakeJewelImg("Golden Clover Set", "#B68D40") },
+      { id: 3, name: "Golden Crystal Luxe Bangle", altName: "Golden Tone Stainless Steel Crystal Bangle", cat: "Bracelets", tag: "Stainless Steel", price: 249, mrp: 399, note: "Anti-tarnish golden crystal bangle for daily styling", sizes: ["2.4", "2.6", "Adjustable"], img: fakeJewelImg("Crystal Luxe Bangle", "#2B1714") },
+      { id: 4, name: "Golden Heart Luxury 4-Piece Set", altName: "Golden Heart Jewellery Set", cat: "Sets", tag: "4-Piece Set", price: 499, mrp: 799, note: "Includes necklace, earring, hand bracelet & ring", sizes: ["Free Size", "Adjustable"], img: fakeJewelImg("Heart 4-Piece Set", "#B68D40") },
+      { id: 5, name: "Golden Black Stone Leaf Bracelet", altName: "Anti-Tarnish Leaf Bracelet", cat: "Bracelets", tag: "Anti-Tarnish", price: 299, mrp: 499, note: "Golden leaf bracelet accented with black stone", sizes: ["Adjustable"], img: fakeJewelImg("Leaf Bracelet", "#1C1917") },
+      { id: 6, name: "Golden Crystal Vine Bracelet", altName: "Anti-Tarnish Vine Bracelet", cat: "Bracelets", tag: "Anti-Tarnish", price: 249, mrp: 499, note: "Delicate golden crystal vine bracelet for effortless layering", sizes: ["Adjustable"], img: fakeJewelImg("Crystal Vine Bracelet", "#B68D40") }
     ];
     const GIFTS = [
       { id: 101, badge: "SAVE ₹99 • FREE GIFT BOX", name: "Everyday Glow Duo", desc: "Butterfly Glow Necklace + Golden Crystal Vine Bracelet packed in a signature ribbon box.", price: 449 },
@@ -408,10 +470,14 @@
 
     function showPouch(label) {
       const toast = document.getElementById("pouchToast");
+      const bagBtn = document.getElementById("openBag");
       document.getElementById("pouchMsg").textContent = `${label} added to pouch • Continue shopping`;
       toast.classList.add("show");
+      bagBtn.classList.remove("pop-feedback");
+      void bagBtn.offsetWidth;
+      bagBtn.classList.add("pop-feedback");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
     }
 
     function openQuickView(id) {
@@ -490,10 +556,10 @@
       document.getElementById("catTabs").innerHTML = cats.map(c => `<button type="button" class="tab ${c === activeCat ? "active" : ""}" onclick="activeCat='${c}';render()">${c}</button>`).join("");
       const q = searchQuery.toLowerCase();
       const filtered = PRODUCTS.filter(p => (activeCat === "All" || p.cat === activeCat) && (!wishOnly || wish.includes(p.id)) && (p.name.toLowerCase().includes(q) || p.altName.toLowerCase().includes(q) || p.note.toLowerCase().includes(q)));
-      document.getElementById("grid").innerHTML = filtered.map(p => {
+      document.getElementById("grid").innerHTML = filtered.map((p, idx) => {
         const liked = wish.includes(p.id);
         return `
-        <article class="card">
+        <article class="card" style="animation-delay:${idx * 55}ms">
           <div class="pic-wrap" onclick="openQuickView(${p.id})">
             <img class="pic" src="${p.img}" alt="${p.name}" />
             <span class="tag-chip">${p.tag}</span>
@@ -562,7 +628,6 @@
       m.classList.add("printing");
       setTimeout(() => m.classList.remove("printing"), 900);
     };
-    document.getElementById("rpCloseBtn").onclick = () => document.getElementById("receiptPrinter").classList.remove("open");
 
     function renderPhotoSwap() {
       document.getElementById("photoList").innerHTML = PRODUCTS.map((p, idx) => `
@@ -572,7 +637,7 @@
       const file = input.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = e => { PRODUCTS[idx].img = e.target.result; render(); };
+      reader.onload = e => { PRODUCTS[idx].img = e.target.result; if (idx === 0) document.getElementById("heroImg").src = e.target.result; render(); };
       reader.readAsDataURL(file);
     }
 
@@ -613,13 +678,4 @@
     updateBagUI();
   </script>
 </body>
-</html> <!-- Reviews -->
-    <section class="sec" id="reviews">
-      <h2 class="sec-title">Customer Love</h2>
-      <p class="sec-sub">Notes from buyers across India.</p>
-      <div class="cards-3">
-        <article class="info-card"><div class="stars">★★★★★</div><p>“Butterfly Glow Necklace and Clover Set both look like fine jewellery.”</p><span class="rev-author">— Rizwana, New Delhi</span></article>
-        <article class="info-card"><div class="stars">★★★★★</div><p>“The 4-piece heart set is effortless to gift and stays bright.”</p><span class="rev-author">— Aaniya Akhtar, Delhi</span></article>
-        <article class="info-card"><div class="stars">★★★★★</div><p>“Crystal Luxe Bangle still looks new after daily wear.”</p><span class="rev-author">— Sajal, Mumbai</span></article>
-      </div>
-    </section>
+</html>
