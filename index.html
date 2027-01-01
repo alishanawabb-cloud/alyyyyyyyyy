@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>alishorajewels | Waterproof 18K Gold Stainless Steel Jewellery</title>
-  <meta name="description" content="Shop waterproof 18K gold PVD stainless steel anti-tarnish jewellery at alishorajewels.in. Necklaces, sets, bracelets, gift combos, Razorpay UPI & WhatsApp ordering." />
+  <meta name="description" content="Shop waterproof 18K gold PVD stainless steel anti-tarnish jewellery at alishorajewels.in. Necklaces, sets, bracelets, gift combos, Razorpay & WhatsApp ordering." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://alishorajewels.in/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,7 +33,7 @@
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-variant-numeric: tabular-nums; overflow-x: hidden; }
 
-    /* 10 Animation Principles + Water & 3D Potli */
+    /* 10 Animation Principles + Water Ripples */
     @keyframes poseIn {
       0% { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); }
       65% { opacity: 1; transform: translate3d(0, -3px, 0) scale(1.01); }
@@ -43,10 +43,6 @@
       0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
       45% { transform: translate3d(-5px, -8px, 0) rotate(-2deg) scale(1.04); }
       100% { transform: translate3d(-2px, -5px, 0) rotate(-1deg) scale(1.03); }
-    }
-    @keyframes sparkFollow {
-      0%, 100% { opacity: 0.45; transform: scale(0.88) rotate(0deg); }
-      50% { opacity: 1; transform: scale(1.22) rotate(180deg); }
     }
     @keyframes exFeedback {
       0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(182, 141, 64, 0.72); }
@@ -61,18 +57,6 @@
     @keyframes printerHum {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(1px); }
-    }
-    @keyframes potliCinch {
-      0% { transform: scaleX(1.22) scaleY(0.88); }
-      45% { transform: scaleX(0.84) scaleY(1.08); }
-      75% { transform: scaleX(1.04) scaleY(0.97); }
-      100% { transform: scaleX(1) scaleY(1); }
-    }
-    @keyframes gemDrop {
-      0% { opacity: 0; transform: translateY(-28px) scale(1.2) rotate(-18deg); }
-      45% { opacity: 1; transform: translateY(-6px) scale(1) rotate(8deg); }
-      80% { opacity: 1; transform: translateY(10px) scale(0.55) rotate(0deg); }
-      100% { opacity: 0; transform: translateY(16px) scale(0.2); }
     }
 
     .announce { background: var(--espresso); color: #F5EFEA; text-align: center; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; padding: 9px 14px; border-bottom: 1px solid rgba(226,192,125,0.28); }
@@ -188,26 +172,17 @@
     .ftr-base { max-width: 1200px; margin: 0 auto; padding: 16px 22px 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: rgba(245,239,234,0.7); }
     .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 45; background: var(--espresso); color: #F5EFEA; border: 1px solid var(--gold); padding: 11px 18px; border-radius: 999px; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
 
-    /* 3D Velvet & Gold Drawstring Potli Stage (No Auto Bag Open) */
-    .potli-stage {
-      position: fixed; left: 50%; bottom: 22px;
-      transform: translate(-50%, 190px) scale(0.76);
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    /* Clean Bag Toast (No Auto Bag Open) */
+    .bag-toast {
+      position: fixed; left: 50%; bottom: 24px;
+      transform: translate(-50%, 120px) scale(0.9);
+      background: var(--espresso); color: #F5EFEA; border: 1.5px solid var(--gold);
+      padding: 10px 20px; border-radius: 999px; font-size: 12px; font-weight: 500;
+      box-shadow: 0 12px 26px rgba(28,25,23,0.28); white-space: nowrap;
       opacity: 0; pointer-events: none; z-index: 85;
-      perspective: 700px;
-      transition: transform 420ms var(--snap), opacity 260ms var(--io);
+      transition: transform 320ms var(--snap), opacity 220ms var(--io);
     }
-    .potli-stage.show { transform: translate(-50%, 0) scale(1); opacity: 1; }
-    .potli-3d { position: relative; width: 104px; height: 116px; transform-style: preserve-3d; filter: drop-shadow(0 18px 22px rgba(28, 15, 13, 0.42)); }
-    .potli-stage.show .potli-3d { animation: potliCinch 680ms var(--snap); }
-    .potli-gem {
-      position: absolute; left: 50%; top: 10px; margin-left: -11px;
-      width: 22px; height: 22px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #FFF8DC, #D4AF37 60%, #8B6508);
-      box-shadow: 0 0 14px rgba(212, 175, 55, 0.9); z-index: 3; opacity: 0;
-    }
-    .potli-stage.show .potli-gem { animation: gemDrop 760ms var(--silk) forwards; }
-    .potli-label { background: var(--espresso); color: #F5EFEA; border: 1.5px solid var(--gold); padding: 8px 18px; border-radius: 999px; font-size: 12px; font-weight: 500; box-shadow: 0 10px 24px rgba(28,25,23,0.3); white-space: nowrap; }
+    .bag-toast.show { transform: translate(-50%, 0) scale(1); opacity: 1; }
 
     .overlay { position: fixed; inset: 0; background: rgba(28,25,23,0.58); display: none; z-index: 70; }
     .overlay.open { display: flex; }
@@ -218,8 +193,6 @@
     .bag-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
     .qty { display: inline-flex; align-items: center; gap: 8px; }
     .qty button { width: 26px; height: 26px; border: 1px solid var(--line); background: #FFF; border-radius: 6px; cursor: pointer; }
-    .qr-box { background: #FFF; border: 1px solid var(--gold-soft); border-radius: 14px; padding: 14px; text-align: center; display: grid; gap: 6px; }
-    .qr-box img { width: 150px; height: 150px; object-fit: contain; margin: 0 auto; border-radius: 10px; }
     .form { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
     .form input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); background: #FFF; border-radius: 10px; font-size: 13px; }
     .photo-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
@@ -229,7 +202,7 @@
   </style>
 </head>
 <body>
-  <div class="announce">Free Pan-India Shipping Above ₹499 • Complimentary 3D Velvet Potli on Every Order</div>
+  <div class="announce">Free Pan-India Shipping Above ₹499 • Waterproof 18K Gold PVD Jewellery</div>
 
   <header class="hdr">
     <div class="hdr-inner">
@@ -263,7 +236,7 @@
       </div>
       <div class="panel">
         <table>
-          <thead><tr><th>Invoice</th><th>Customer</th><th>Items</th><th>UTR / Pay ID</th><th>Total</th><th>Status</th><th>Bill</th></tr></thead>
+          <thead><tr><th>Invoice</th><th>Customer</th><th>Items</th><th>Payment ID</th><th>Total</th><th>Status</th><th>Bill</th></tr></thead>
           <tbody id="orderRows"></tbody>
         </table>
       </div>
@@ -282,11 +255,10 @@
     <section class="hero">
       <span class="pill">Anti-Tarnish • Waterproof 18K PVD</span>
       <h1>Everyday luxury, <em>crafted to stay golden.</em></h1>
-      <p>18K champagne-gold stainless steel jewellery designed for Indian weather—pay via Razorpay, Paytm UPI, or order on WhatsApp.</p>
+      <p>18K champagne-gold stainless steel jewellery designed for Indian weather—pay securely via Razorpay or order on WhatsApp.</p>
       <div class="hero-actions">
         <a href="#collection" class="btn">Explore Collection</a>
         <button type="button" class="btn-rzp" id="heroRzp">Pay with Razorpay</button>
-        <button type="button" class="btn-ghost" id="heroQr">Pay via UPI</button>
       </div>
     </section>
 
@@ -294,12 +266,12 @@
       <div class="trust-pill">18K Gold PVD<small>Long-lasting champagne tone</small></div>
       <div class="trust-pill">Water &amp; Sweat Proof<small>Safe for daily humid weather</small></div>
       <div class="trust-pill">24–48 Hr Dispatch<small>Tracked Pan-India delivery</small></div>
-      <div class="trust-pill">Gift-Ready Box<small>Includes care card &amp; potli</small></div>
+      <div class="trust-pill">Gift-Ready Box<small>Includes care card</small></div>
     </div>
 
     <section class="sec" id="collection">
       <h2 class="sec-title">Curated Collection</h2>
-      <p class="sec-sub">Click any photo for details, save favourites with ♡, or add straight to your Alishora potli.</p>
+      <p class="sec-sub">Click any photo for details, save favourites with ♡, or add straight to your bag.</p>
       <div class="controls">
         <div class="search-row">
           <input class="search" id="searchInput" type="search" placeholder="Search butterfly, clover, bangle, heart, vine..." />
@@ -339,9 +311,9 @@
     <section class="sec" id="faq" style="border-bottom:none;">
       <h2 class="sec-title">Care &amp; Order FAQ</h2>
       <div class="faq-list">
-        <details class="faq-item" open><summary>1. How do I place my order?</summary><p>Add pieces to your bag for Razorpay checkout, Paytm UPI QR + UTR billing, or click “WhatsApp” on any card.</p></details>
+        <details class="faq-item" open><summary>1. How do I place my order?</summary><p>Add pieces to your bag for Razorpay checkout, or click “WhatsApp” on any card for direct assistance.</p></details>
         <details class="faq-item"><summary>2. How fast is delivery across India?</summary><p>Orders are dispatched within 24–48 hours and delivered in 3–6 working days via tracked courier.</p></details>
-        <details class="faq-item"><summary>3. How should I care for 18K PVD stainless steel?</summary><p>Wipe gently with a soft dry cloth after use and store in the keepsake potli away from direct perfume spray.</p></details>
+        <details class="faq-item"><summary>3. How should I care for 18K PVD stainless steel?</summary><p>Wipe gently with a soft dry cloth after use and store in a dry pouch away from direct perfume spray.</p></details>
       </div>
     </section>
   </main>
@@ -350,45 +322,14 @@
     <div class="ftr-grid">
       <div><h3>ALISHORAJEWELS</h3><p style="margin:0;font-size:13px;opacity:0.85;">Golden &amp; champagne anti-tarnish jewellery crafted for everyday luxury.</p></div>
       <div><h3>EXPLORE</h3><a href="#collection">Collection</a><a href="#gifts">Gift Combos</a><a href="#reviews">Customer Reviews</a><a href="#faq">Care &amp; FAQ</a></div>
-      <div><h3>UPI &amp; SUPPORT</h3><span style="font-size:13px;opacity:0.9;">Alisha • alishanawab@ptyes<br>WhatsApp: +91 98999 24458</span></div>
+      <div><h3>SUPPORT</h3><span style="font-size:13px;opacity:0.9;">Alishora Jewels • Razorpay Checkout<br>WhatsApp: +91 98999 24458</span></div>
     </div>
     <div class="ftr-base"><span>© 2027 ALISHORAJEWELS</span><span>NEW DELHI, INDIA</span></div>
   </footer>
 
   <a class="wa-float" href="https://wa.me/919899924458?text=Hi%20alishorajewels!%20I%20want%20to%20enquire%20about%20your%20anti-tarnish%20jewellery." target="_blank" rel="noopener">Chat on WhatsApp</a>
 
-  <!-- 3D Velvet & Gold Drawstring Potli (No Auto Bag Open) -->
-  <div class="potli-stage" id="pouchToast" aria-live="polite">
-    <div class="potli-3d">
-      <div class="potli-gem"></div>
-      <svg viewBox="0 0 120 132" width="104" height="116" fill="none">
-        <defs>
-          <radialGradient id="velvet3d" cx="35%" cy="32%" r="70%">
-            <stop offset="0%" stop-color="#8B1E2E" />
-            <stop offset="55%" stop-color="#4A1219" />
-            <stop offset="100%" stop-color="#23070B" />
-          </radialGradient>
-          <linearGradient id="goldSilk" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FFF2C6" />
-            <stop offset="45%" stop-color="#D4AF37" />
-            <stop offset="100%" stop-color="#8C6417" />
-          </linearGradient>
-        </defs>
-        <path d="M35 28 C32 12, 46 10, 50 24 C55 9, 66 9, 70 24 C75 10, 88 12, 85 28 L77 44 L43 44 Z" fill="url(#velvet3d)" stroke="url(#goldSilk)" stroke-width="1.8" />
-        <ellipse cx="60" cy="30" rx="19" ry="6" fill="#2A090E" stroke="url(#goldSilk)" stroke-width="1.4" />
-        <path d="M43 44 C20 58, 16 96, 36 114 C48 124, 72 124, 84 114 C104 96, 100 58, 77 44 Z" fill="url(#velvet3d)" stroke="url(#goldSilk)" stroke-width="2" />
-        <path d="M34 62 C27 78, 30 96, 42 106" stroke="rgba(255,235,190,0.34)" stroke-width="3" stroke-linecap="round" />
-        <path d="M35 84 Q60 102 85 84" stroke="url(#goldSilk)" stroke-width="1.6" stroke-dasharray="3 3" />
-        <rect x="40" y="41" width="40" height="6" rx="3" fill="url(#goldSilk)" />
-        <path d="M44 45 C26 56, 22 68, 25 80" stroke="url(#goldSilk)" stroke-width="2.4" stroke-linecap="round" />
-        <path d="M76 45 C94 56, 98 68, 95 80" stroke="url(#goldSilk)" stroke-width="2.4" stroke-linecap="round" />
-        <circle cx="25" cy="82" r="4.5" fill="url(#goldSilk)" />
-        <circle cx="95" cy="82" r="4.5" fill="url(#goldSilk)" />
-        <text x="60" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="url(#goldSilk)" letter-spacing="1.5">ALY</text>
-      </svg>
-    </div>
-    <div class="potli-label" id="pouchMsg">Added to Alishora 3D Potli</div>
-  </div>
+  <div class="bag-toast" id="bagToast" aria-live="polite">Added to Bag</div>
 
   <div class="overlay" id="qvOverlay"><div class="modal" id="qvBody"></div></div>
   <div class="overlay" id="photoOverlay">
@@ -410,18 +351,12 @@
       <div id="shipNote" style="font-size:12px;color:var(--muted);"></div>
       <div id="bagList"></div>
       <div style="display:flex;justify-content:space-between;font-weight:700;"><span>Total</span><span id="bagTotal">₹0</span></div>
-      <div class="qr-box">
-        <strong style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Paytm UPI QR</strong>
-        <img id="upiQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi%3A%2F%2Fpay%3Fpa%3Dalishanawab%40ptyes%26pn%3Dalishorajewels%26cu%3DINR" alt="UPI QR Code" />
-        <small style="color:var(--espresso);font-weight:600;">alishanawab@ptyes</small>
-      </div>
       <form class="form" id="orderForm">
         <input id="custName" placeholder="Your Full Name" required />
         <input id="custPhone" placeholder="Phone / WhatsApp Number" required />
         <input id="custAddr" placeholder="Delivery Address & Pincode" required />
-        <input id="custUtr" placeholder="12-digit UPI UTR (optional for Razorpay)" />
         <button type="button" class="btn-rzp" id="payRazorpayBtn">Pay with Razorpay</button>
-        <button type="submit" class="btn">Confirm UPI Order</button>
+        <button type="submit" class="btn">Save Order &amp; Bill</button>
       </form>
       <a class="btn-wa" id="waCheckout" target="_blank" rel="noopener">Order Bag on WhatsApp</a>
     </aside>
@@ -456,10 +391,10 @@
     let activeCat = "All", searchQuery = "", wishOnly = false, bag = [], wish = [], orders = [], toastTimer = null;
     const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
 
-    function showPotli(label) {
-      const toast = document.getElementById("pouchToast");
+    function notifyBag(label) {
+      const toast = document.getElementById("bagToast");
       const bagBtn = document.getElementById("openBag");
-      document.getElementById("pouchMsg").textContent = `${label} tucked into Alishora 3D Potli`;
+      toast.textContent = `${label} added to bag`;
       toast.classList.remove("show");
       void toast.offsetWidth;
       toast.classList.add("show");
@@ -467,7 +402,7 @@
       void bagBtn.offsetWidth;
       bagBtn.classList.add("pop-feedback");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
     }
 
     function openQuickView(id) {
@@ -507,7 +442,7 @@
       if (found) found.qty += 1;
       else bag.push({ key, name: item.name, size, price: item.price, qty: 1 });
       updateBagUI();
-      showPotli(`${item.name} (${size})`);
+      notifyBag(`${item.name} (${size})`);
     }
 
     function addGift(gid) {
@@ -518,7 +453,7 @@
       if (found) found.qty += 1;
       else bag.push({ key, name: g.name, size: "Gift Box", price: g.price, qty: 1 });
       updateBagUI();
-      showPotli(g.name);
+      notifyBag(g.name);
     }
 
     function changeQty(key, delta) {
@@ -582,7 +517,7 @@
         <div style="text-align:center;font-size:10.5px;">Invoice: ${o.id} • ${o.status}</div>
         <div class="rp-rule"></div>
         <div class="rp-row"><span>Customer</span><span>${o.name}</span></div>
-        <div class="rp-row"><span>Ref</span><span>${o.utr || "WhatsApp"}</span></div>
+        <div class="rp-row"><span>Payment ID</span><span>${o.payId}</span></div>
         <div class="rp-rule"></div>
         <div>${o.items}</div>
         <div class="rp-rule"></div>
@@ -600,7 +535,7 @@
       const maxP = Math.max(...PRODUCTS.map(p => p.price), 1);
       document.getElementById("revBars").innerHTML = PRODUCTS.map(p => `<div class="bar-col"><div class="bar" style="height:${Math.round((p.price / maxP) * 90)}px"></div><span>₹${p.price}</span></div>`).join("");
       document.getElementById("orderRows").innerHTML = orders.length
-        ? orders.map((o, i) => `<tr><td>${o.id}</td><td>${o.name}</td><td>${o.items}</td><td>${o.utr || "WA"}</td><td>₹${o.total}</td><td>${o.status}</td><td><button type="button" class="btn-ghost btn-sm" onclick="openBill(${i})">Bill</button></td></tr>`).join("")
+        ? orders.map((o, i) => `<tr><td>${o.id}</td><td>${o.name}</td><td>${o.items}</td><td>${o.payId}</td><td>₹${o.total}</td><td>${o.status}</td><td><button type="button" class="btn-ghost btn-sm" onclick="openBill(${i})">Bill</button></td></tr>`).join("")
         : `<tr><td colspan="7" style="color:var(--muted);">No orders yet.</td></tr>`;
     }
 
@@ -613,7 +548,7 @@
         name: nameVal,
         phone: phoneVal,
         items: bag.map(i => `${i.name} x${i.qty}`).join(", "),
-        utr: refCode,
+        payId: refCode,
         total,
         status: statusLabel
       });
@@ -623,7 +558,7 @@
       document.getElementById("salesSection").classList.add("open");
       openBill(0);
       document.getElementById("bagOverlay").classList.remove("open");
-      showPotli("Order saved & thermal bill ready");
+      notifyBag("Order saved & thermal bill ready");
     }
 
     function startRazorpay() {
@@ -656,7 +591,7 @@
     };
 
     document.getElementById("exportCsv").onclick = () => {
-      const rows = [["Invoice", "Customer", "Phone", "Items", "Ref", "Total", "Status"], ...orders.map(o => [o.id, o.name, o.phone, o.items, o.utr, o.total, o.status])];
+      const rows = [["Invoice", "Customer", "Phone", "Items", "Payment ID", "Total", "Status"], ...orders.map(o => [o.id, o.name, o.phone, o.items, o.payId, o.total, o.status])];
       const csv = rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
@@ -685,12 +620,12 @@
     document.getElementById("orderForm").onsubmit = e => {
       e.preventDefault();
       if (!bag.length) return alert("Your bag is empty!");
-      saveOrder(document.getElementById("custUtr").value.trim() || "UPI QR", "Paid / Pending Verify");
+      saveOrder("Manual / COD", "Order Saved");
     };
 
     document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; render(); });
     document.getElementById("wishFilterBtn").onclick = function () { wishOnly = !wishOnly; this.classList.toggle("active", wishOnly); render(); };
-    ["openBag", "heroQr"].forEach(id => { document.getElementById(id).onclick = () => document.getElementById("bagOverlay").classList.add("open"); });
+    document.getElementById("openBag").onclick = () => document.getElementById("bagOverlay").classList.add("open");
     document.getElementById("closeBag").onclick = () => document.getElementById("bagOverlay").classList.remove("open");
     document.getElementById("toggleSales").onclick = () => { renderSales(); document.getElementById("salesSection").classList.toggle("open"); };
     document.getElementById("hideSales").onclick = () => document.getElementById("salesSection").classList.remove("open");
