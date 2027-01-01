@@ -10,7 +10,6 @@
   <style>
     :root {
       --cream: #FAF6F0;
-      --cream-alt: #F3ECE1;
       --card: #FFFFFF;
       --espresso: #2B1714;
       --ink: #1C1917;
@@ -22,67 +21,58 @@
       --serif: "Playfair Display", Georgia, serif;
       --sans: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, monospace;
-
-      /* 6. Slow in / Slow out & 9. Snappy timing */
       --io: cubic-bezier(0.45, 0, 0.55, 1);
       --silk: cubic-bezier(0.22, 1, 0.36, 1);
       --snap: cubic-bezier(0.18, 1.38, 0.3, 1);
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-variant-numeric: tabular-nums; overflow-x: hidden; }
 
-    /* 4. Pose to pose */
+    /* 10 Animation Principles */
     @keyframes poseIn {
       0% { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); }
       65% { opacity: 1; transform: translate3d(0, -3px, 0) scale(1.01); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
-    /* 7. Moving in arcs */
     @keyframes arcLift {
       0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
       45% { transform: translate3d(-5px, -8px, 0) rotate(-2deg) scale(1.04); }
       100% { transform: translate3d(-2px, -5px, 0) rotate(-1deg) scale(1.03); }
     }
-    /* 5. Follow through */
     @keyframes sparkFollow {
       0%, 100% { opacity: 0.4; transform: scale(0.85) rotate(0deg); }
       50% { opacity: 1; transform: scale(1.25) rotate(180deg); }
     }
-    /* 1. Squash & stretch + 10. Exaggerated feedback */
     @keyframes exFeedback {
       0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(182, 141, 64, 0.72); }
       30% { transform: scaleX(1.18) scaleY(0.8); }
       65% { transform: scaleX(0.93) scaleY(1.1); box-shadow: 0 0 0 16px rgba(182, 141, 64, 0); }
       100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(182, 141, 64, 0); }
     }
+    @keyframes waterRipple {
+      0% { transform: scale(0.92); opacity: 0.7; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
     @keyframes printerHum {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(1px); }
     }
 
-    .announce { background: var(--espresso); color: #F5EFEA; text-align: center; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; padding: 9px 14px; border-bottom: 1px solid rgba(226, 192, 125, 0.3); }
-
-    header.hdr { position: sticky; top: 0; z-index: 40; background: rgba(250, 246, 240, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-    .hdr-inner { max-width: 1200px; margin: 0 auto; padding: 13px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--gold); }
-    .brand-logo { width: 38px; height: 38px; transition: transform 280ms var(--snap); }
-    .brand:hover .brand-logo { transform: rotate(-8deg) scale(1.08); }
-    .brand-name { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .announce { background: var(--espresso); color: #F5EFEA; text-align: center; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; padding: 9px 14px; }
+    header.hdr { position: sticky; top: 0; z-index: 40; background: rgba(250,246,240,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .hdr-inner { max-width: 1200px; margin: 0 auto; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); text-decoration: none; }
     .nav { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
-    .nav-link, .nav-btn { background: none; border: none; padding: 4px 2px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
-    .nav-link:hover, .nav-btn:hover { color: var(--gold); }
+    .nav-link, .nav-btn { background: none; border: none; padding: 4px 2px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: none; cursor: pointer; }
     #openBag { background: var(--espresso); color: #FFF; padding: 8px 15px; border-radius: 999px; }
 
     .wrap { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
-    /* 2. Staging the focus */
     section.sec { padding: 54px 0; border-bottom: 1px solid var(--line); }
     .sec-title { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 40px); font-weight: 600; text-align: center; margin: 0 0 10px; }
     .sec-sub { text-align: center; color: var(--muted); font-size: 13.5px; max-width: 620px; margin: 0 auto 28px; }
 
-    /* 3. Anticipation wind-up + 1. Squash & stretch + 9. Snappy timing */
-    .btn, .btn-ghost, .btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 18px; border-radius: 999px; cursor: pointer; text-decoration: none; transition: transform 190ms var(--snap), background-color 220ms var(--io); }
+    .btn, .btn-ghost, .btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 18px; border-radius: 999px; cursor: pointer; text-decoration: none; transition: transform 190ms var(--snap); }
     .btn:hover, .btn-ghost:hover, .btn-wa:hover { transform: translateY(-2px); }
     .btn:active, .btn-ghost:active, .btn-wa:active { transform: scaleX(1.14) scaleY(0.78) translateY(2px); transition-duration: 70ms; }
     .btn { background: var(--espresso); color: #FFF; border: 1px solid var(--espresso); }
@@ -90,52 +80,36 @@
     .btn-wa { background: var(--accent); color: #FFF; border: 1px solid var(--accent); }
     .btn-sm { padding: 7px 13px; font-size: 10px; }
 
-    /* Hero */
-    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; padding: 48px 0 36px; }
+    /* Centered Hero (matching your screenshot) */
+    .hero { text-align: center; padding: 54px 0 36px; position: relative; }
     .pill { display: inline-block; border: 1px solid var(--gold-soft); background: #FFF; padding: 6px 14px; border-radius: 999px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--espresso); }
-    .hero h1 { font-family: var(--serif); font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08; margin: 14px 0; }
-    .hero p { color: var(--muted); line-height: 1.75; margin: 0 0 22px; max-width: 520px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .hero-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: 0 10px 28px rgba(28,25,23,0.06); position: relative; overflow: hidden; }
-    .hero-box img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 14px; background: #EFECE6; display: block; transition: transform 480ms var(--silk); }
-    .hero-box:hover img { animation: arcLift 620ms var(--silk) forwards; }
-    .hero-spark { position: absolute; top: 28px; right: 28px; color: var(--gold); font-size: 18px; pointer-events: none; animation: sparkFollow 3s var(--io) infinite; }
-    .hero-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12.5px; font-weight: 600; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08; margin: 16px auto; max-width: 720px; }
+    .hero p { color: var(--muted); line-height: 1.75; margin: 0 auto 24px; max-width: 560px; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
 
-    /* Trust Ribbon */
-    .trust-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 18px 0 36px; border-bottom: 1px solid var(--line); }
+    .trust-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 10px 0 36px; border-bottom: 1px solid var(--line); }
     .trust-pill { background: var(--card); border: 1px solid var(--gold-soft); border-radius: 14px; padding: 12px 14px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--espresso); transition: transform 240ms var(--snap); }
     .trust-pill:hover { transform: translateY(-4px) scale(1.02); }
     .trust-pill small { display: block; font-weight: 400; color: var(--muted); font-size: 11px; margin-top: 2px; }
 
-    /* Controls & Product Grid */
     .controls { display: flex; flex-direction: column; gap: 14px; margin-bottom: 26px; }
     .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .search { width: 100%; max-width: 440px; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13.5px; }
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
     .tab { background: var(--card); border: 1px solid var(--line); color: var(--ink); padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: transform 170ms var(--snap); }
-    .tab:active { transform: scaleX(1.12) scaleY(0.82); }
     .tab.active { background: var(--espresso); color: #FFF; border-color: var(--espresso); }
 
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .grid:hover .card:not(:hover) { opacity: 0.76; }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px;
-      display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 16px rgba(28,25,23,0.04);
-      animation: poseIn 480ms var(--silk) both;
-      transition: transform 280ms var(--snap), border-color 220ms var(--io), opacity 220ms var(--io);
-    }
-    .card:hover { transform: translateY(-6px); border-color: var(--gold-soft); box-shadow: 0 14px 30px rgba(28,25,23,0.1); }
+    .grid:hover .card:not(:hover) { opacity: 0.78; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; animation: poseIn 480ms var(--silk) both; transition: transform 280ms var(--snap), opacity 220ms var(--io); }
+    .card:hover { transform: translateY(-6px); border-color: var(--gold-soft); }
     .pic-wrap { position: relative; cursor: pointer; overflow: hidden; border-radius: 12px; background: #F2EFE9; }
-    .pic { width: 100%; aspect-ratio: 4 / 3.6; object-fit: cover; display: block; transition: transform 480ms var(--silk); }
+    .pic { width: 100%; aspect-ratio: 4 / 3.6; object-fit: cover; display: block; }
     .card:hover .pic { animation: arcLift 600ms var(--silk) forwards; }
-    /* 8. Secondary action */
     .tag-chip { position: absolute; top: 10px; left: 10px; background: rgba(43,23,20,0.88); color: #F5EFEA; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; transition: transform 260ms var(--snap); }
     .card:hover .tag-chip { transform: translate(3px, 3px); }
-    .wish-btn { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.92); border: 1px solid var(--line); cursor: pointer; display: grid; place-items: center; font-size: 15px; color: var(--muted); transition: transform 220ms var(--snap); }
-    .wish-btn:hover { transform: scale(1.18) rotate(-10deg); }
-    .wish-btn.liked { color: #BE123C; border-color: #FECDD3; background: #FFF1F2; animation: exFeedback 420ms var(--snap); }
-
+    .wish-btn { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.92); border: 1px solid var(--line); cursor: pointer; display: grid; place-items: center; font-size: 15px; transition: transform 220ms var(--snap); }
+    .wish-btn.liked { color: #BE123C; background: #FFF1F2; animation: exFeedback 420ms var(--snap); }
     .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
     .card h3 { font-family: var(--serif); font-size: 18px; margin: 0; }
     .price-box { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
@@ -147,16 +121,16 @@
     .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
     .pop-feedback { animation: exFeedback 480ms var(--snap); }
 
-    /* Gift Combos, Promise, Reviews, FAQ */
+    /* Water / Anti-Tarnish Promise Cards */
     .gift-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .gift-card { background: linear-gradient(135deg, #FFFFFF 0%, #F7EFE4 100%); border: 1px solid var(--gold-soft); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 260ms var(--snap); }
-    .gift-card:hover { transform: translateY(-4px); }
+    .gift-card { background: linear-gradient(135deg, #FFFFFF 0%, #F7EFE4 100%); border: 1px solid var(--gold-soft); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
     .gift-badge { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
     .gift-card h3 { font-family: var(--serif); font-size: 22px; margin: 4px 0; }
     .gift-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
     .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .info-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; text-align: center; box-shadow: 0 6px 20px rgba(28,25,23,0.04); transition: transform 240ms var(--snap); }
-    .info-card:hover { transform: translateY(-4px); }
+    .info-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; text-align: center; overflow: hidden; }
+    .water-ring { position: relative; width: 42px; height: 42px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; background: #FAF6F0; border: 1px solid var(--gold-soft); font-size: 18px; }
+    .water-ring::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--gold); animation: waterRipple 2.4s var(--io) infinite; }
     .info-card h3 { font-family: var(--serif); font-size: 18px; margin: 0 0 8px; }
     .info-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
     .stars { color: var(--gold); letter-spacing: 0.14em; margin-bottom: 10px; font-size: 13px; }
@@ -166,7 +140,7 @@
     details.faq-item summary { font-family: var(--serif); font-size: 17px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
     details.faq-item p { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; animation: poseIn 260ms var(--silk) both; }
 
-    /* Sales & Thermal Receipt Printer */
+    /* Sales + Thermal Receipt Printer */
     #salesSection { display: none; padding: 40px 0; border-bottom: 1px solid var(--line); }
     #salesSection.open { display: block; animation: poseIn 300ms var(--silk) both; }
     .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
@@ -193,7 +167,7 @@
     .rp-rule { margin: 8px 0; border-top: 1px dashed rgba(42,41,38,0.35); }
     .rp-row { display: flex; justify-content: space-between; gap: 10px; }
 
-    /* Footer, Toast, Overlays */
+    /* Footer & Potli Toast */
     footer.ftr { background: var(--espresso); color: #F5EFEA; padding: 44px 0 34px; }
     .ftr-grid { max-width: 1200px; margin: 0 auto; padding: 0 22px 26px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; border-bottom: 1px solid rgba(255,255,255,0.14); }
     .ftr h3 { font-family: var(--serif); color: #E2C07D; margin: 0 0 10px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -202,53 +176,40 @@
     .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 45; background: var(--espresso); color: #F5EFEA; border: 1px solid var(--gold); padding: 11px 18px; border-radius: 999px; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
 
     .pouch-toast {
-      position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 120px) scale(0.9);
-      background: var(--espresso); color: #F5EFEA; border: 1px solid var(--gold);
-      padding: 12px 20px; border-radius: 999px; display: flex; align-items: center; gap: 10px;
-      font-size: 12.5px; font-weight: 500; box-shadow: 0 14px 30px rgba(28,25,23,0.28);
+      position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 140px) scale(0.86);
+      background: var(--espresso); color: #F5EFEA; border: 1.5px solid var(--gold);
+      padding: 12px 22px; border-radius: 999px; display: flex; align-items: center; gap: 10px;
+      font-size: 12.5px; font-weight: 500; box-shadow: 0 16px 34px rgba(28,25,23,0.32);
       opacity: 0; pointer-events: none; z-index: 80;
-      transition: transform 320ms var(--snap), opacity 240ms var(--io);
+      transition: transform 340ms var(--snap), opacity 240ms var(--io);
     }
     .pouch-toast.show { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    .potli-icon { font-size: 18px; animation: sparkFollow 2.2s var(--io) infinite; }
 
     .overlay { position: fixed; inset: 0; background: rgba(28,25,23,0.58); display: none; z-index: 70; }
     .overlay.open { display: flex; }
-    .drawer { margin-left: auto; width: min(440px, 100%); height: 100%; background: var(--cream); padding: 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; animation: poseIn 260ms var(--silk) both; }
-    .modal { margin: auto; width: min(640px, calc(100% - 28px)); background: var(--cream); border-radius: 18px; padding: 24px; max-height: 90vh; overflow-y: auto; animation: poseIn 260ms var(--silk) both; }
+    .drawer { margin-left: auto; width: min(440px, 100%); height: 100%; background: var(--cream); padding: 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+    .modal { margin: auto; width: min(640px, calc(100% - 28px)); background: var(--cream); border-radius: 18px; padding: 24px; max-height: 90vh; overflow-y: auto; }
     .qv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
-    .qv-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; background: #EFECE6; }
+    .qv-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; }
     .bag-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
     .qty { display: inline-flex; align-items: center; gap: 8px; }
-    .qty button { width: 26px; height: 26px; border: 1px solid var(--line); background: #FFF; border-radius: 6px; cursor: pointer; transition: transform 140ms var(--snap); }
-    .qty button:active { transform: scale(0.8); }
+    .qty button { width: 26px; height: 26px; border: 1px solid var(--line); background: #FFF; border-radius: 6px; cursor: pointer; }
     .qr-box { background: #FFF; border: 1px solid var(--gold-soft); border-radius: 14px; padding: 14px; text-align: center; display: grid; gap: 6px; }
-    .qr-box img { width: 150px; height: 150px; object-fit: contain; margin: 0 auto; border-radius: 10px; background: var(--cream); }
+    .qr-box img { width: 150px; height: 150px; object-fit: contain; margin: 0 auto; border-radius: 10px; }
     .form { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
     .form input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); background: #FFF; border-radius: 10px; font-size: 13px; }
     .photo-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
 
-    @media (max-width: 900px) {
-      .hero, .grid, .gift-grid, .cards-3, .kpis, .ftr-grid, .qv-grid { grid-template-columns: 1fr; }
-      .trust-strip { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
+    @media (max-width: 900px) { .grid, .gift-grid, .cards-3, .kpis, .ftr-grid, .qv-grid { grid-template-columns: 1fr; } .trust-strip { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body>
-  <div class="announce">Free Pan-India Shipping Above ₹499 • Complimentary Keepsake Pouch on Every Order</div>
+  <div class="announce">Free Pan-India Shipping Above ₹499 • Complimentary Potli Keepsake Pouch on Every Order</div>
 
   <header class="hdr">
     <div class="hdr-inner">
-      <a href="#top" class="brand">
-        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <circle cx="32" cy="32" r="29" stroke="#B68D40" stroke-width="2.2" fill="#2B1714" />
-          <path d="M32 14L43 32L32 50L21 32L32 14Z" stroke="#E2C07D" stroke-width="2.2" fill="rgba(182,141,64,0.16)" />
-          <circle cx="32" cy="32" r="5" fill="#E2C07D" />
-        </svg>
-        <span class="brand-name" id="brandName"></span>
-      </a>
+      <a href="#top" class="brand">alishorajewels</a>
       <nav class="nav">
         <a href="#collection" class="nav-link">Collection</a>
         <a href="#gifts" class="nav-link">Gift Sets</a>
@@ -263,10 +224,9 @@
   </header>
 
   <main id="top" class="wrap">
-    <!-- Sales & Thermal Receipt Printer -->
     <section id="salesSection">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <h2 class="sec-title" style="text-align:left;margin:0;">Sales &amp; Orders Analytics</h2>
+        <h2 class="sec-title" style="text-align:left;margin:0;">Sales &amp; Thermal Receipt Printer</h2>
         <div style="display:flex;gap:8px;">
           <button type="button" class="btn btn-sm" id="exportCsv">Export CSV</button>
           <button type="button" class="btn-ghost btn-sm" id="hideSales">Close</button>
@@ -295,36 +255,26 @@
       </div>
     </section>
 
-    <!-- Hero -->
     <section class="hero">
-      <div>
-        <span class="pill">Anti-Tarnish • Waterproof 18K PVD</span>
-        <h1>Everyday luxury, <em>crafted to stay golden.</em></h1>
-        <p>18K champagne-gold stainless steel jewellery designed for Indian weather—shop directly, order on WhatsApp, or pay via Paytm UPI.</p>
-        <div class="hero-actions">
-          <a href="#collection" class="btn">Explore Collection</a>
-          <button type="button" class="btn-ghost" id="heroQr">Pay via UPI QR</button>
-        </div>
-      </div>
-      <div class="hero-box">
-        <span class="hero-spark" aria-hidden="true">✦</span>
-        <img id="heroImg" alt="alishorajewels featured piece" />
-        <div class="hero-meta"><span id="heroTitle"></span><span id="heroPrice"></span></div>
+      <span class="pill">Anti-Tarnish • Waterproof 18K PVD</span>
+      <h1>Everyday luxury, <em>crafted to stay golden.</em></h1>
+      <p>18K champagne-gold stainless steel jewellery designed for Indian weather—shop directly, order on WhatsApp, or pay via Paytm UPI.</p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn">Explore Collection</a>
+        <button type="button" class="btn-ghost" id="heroQr">Pay via UPI</button>
       </div>
     </section>
 
-    <!-- Trust Ribbon -->
     <div class="trust-strip">
       <div class="trust-pill">18K Gold PVD<small>Long-lasting champagne tone</small></div>
       <div class="trust-pill">Water &amp; Sweat Proof<small>Safe for daily humid weather</small></div>
       <div class="trust-pill">24–48 Hr Dispatch<small>Tracked Pan-India delivery</small></div>
-      <div class="trust-pill">Gift-Ready Box<small>Includes care card &amp; pouch</small></div>
+      <div class="trust-pill">Gift-Ready Box<small>Includes care card &amp; potli</small></div>
     </div>
 
-    <!-- Collection -->
     <section class="sec" id="collection">
       <h2 class="sec-title">Curated Collection</h2>
-      <p class="sec-sub">Click any photo for details, save favourites with ♡, or add straight to your bag.</p>
+      <p class="sec-sub">Click any photo for details, save favourites with ♡, or add straight to your potli bag.</p>
       <div class="controls">
         <div class="search-row">
           <input class="search" id="searchInput" type="search" placeholder="Search butterfly, clover, bangle, heart, vine..." />
@@ -335,25 +285,22 @@
       <div class="grid" id="grid"></div>
     </section>
 
-    <!-- Gift Combos -->
     <section class="sec" id="gifts">
       <h2 class="sec-title">Curated Gift Combos</h2>
       <p class="sec-sub">Thoughtful pairings with complimentary gift wrapping and handwritten note.</p>
       <div class="gift-grid" id="giftGrid"></div>
     </section>
 
-    <!-- Promise -->
     <section class="sec" id="promise">
       <h2 class="sec-title">The Alishora Promise</h2>
       <p class="sec-sub">Every piece is built for daily wear without fading or discomfort.</p>
       <div class="cards-3">
-        <article class="info-card"><h3>100% Anti-Tarnish</h3><p>PVD coating locks in the champagne-gold shine for long-term wear.</p></article>
-        <article class="info-card"><h3>Water &amp; Sweat Proof</h3><p>Made for daily routines—wear comfortably through humid weather.</p></article>
-        <article class="info-card"><h3>Skin-Friendly Steel</h3><p>Hypoallergenic stainless steel base with zero green marks.</p></article>
+        <article class="info-card"><div class="water-ring">💧</div><h3>100% Anti-Tarnish</h3><p>PVD coating locks in the champagne-gold shine for long-term wear.</p></article>
+        <article class="info-card"><div class="water-ring">🌊</div><h3>Water &amp; Sweat Proof</h3><p>Made for daily routines—wear comfortably through humid weather.</p></article>
+        <article class="info-card"><div class="water-ring">✨</div><h3>Skin-Friendly Steel</h3><p>Hypoallergenic stainless steel base with zero green marks.</p></article>
       </div>
     </section>
 
-    <!-- Reviews -->
     <section class="sec" id="reviews">
       <h2 class="sec-title">Customer Love</h2>
       <p class="sec-sub">Notes from buyers across India.</p>
@@ -364,35 +311,31 @@
       </div>
     </section>
 
-    <!-- FAQ -->
     <section class="sec" id="faq" style="border-bottom:none;">
       <h2 class="sec-title">Care &amp; Order FAQ</h2>
       <div class="faq-list">
         <details class="faq-item" open><summary>1. How do I place my order?</summary><p>Add pieces to your bag for Paytm UPI QR + UTR billing, or click “WhatsApp” on any card for direct assistance.</p></details>
         <details class="faq-item"><summary>2. How fast is delivery across India?</summary><p>Orders are dispatched within 24–48 hours and delivered in 3–6 working days via tracked courier.</p></details>
-        <details class="faq-item"><summary>3. How should I care for 18K PVD stainless steel?</summary><p>Wipe gently with a soft dry cloth after use and store in the keepsake pouch away from direct perfume spray.</p></details>
+        <details class="faq-item"><summary>3. How should I care for 18K PVD stainless steel?</summary><p>Wipe gently with a soft dry cloth after use and store in the keepsake potli away from direct perfume spray.</p></details>
       </div>
     </section>
   </main>
 
   <footer class="ftr">
     <div class="ftr-grid">
-      <div><h3 id="footBrand"></h3><p style="margin:0;font-size:13px;opacity:0.88;">Golden &amp; champagne anti-tarnish jewellery crafted for everyday luxury.</p></div>
+      <div><h3>ALISHORAJEWELS</h3><p style="margin:0;font-size:13px;opacity:0.85;">Golden &amp; champagne anti-tarnish jewellery crafted for everyday luxury.</p></div>
       <div><h3>EXPLORE</h3><a href="#collection">Collection</a><a href="#gifts">Gift Combos</a><a href="#reviews">Customer Reviews</a><a href="#faq">Care &amp; FAQ</a></div>
-      <div><h3>UPI &amp; SUPPORT</h3><span id="footUpi" style="font-size:13px;"></span></div>
+      <div><h3>UPI &amp; SUPPORT</h3><span style="font-size:13px;opacity:0.9;">Alisha • alishanawab@ptyes<br>WhatsApp: +91 98999 24458</span></div>
     </div>
-    <div class="ftr-base"><span id="footCopy"></span><span>NEW DELHI, INDIA</span></div>
+    <div class="ftr-base"><span>© 2027 ALISHORAJEWELS</span><span>NEW DELHI, INDIA</span></div>
   </footer>
 
   <a class="wa-float" href="https://wa.me/919899924458?text=Hi%20alishorajewels!%20I%20want%20to%20enquire%20about%20your%20anti-tarnish%20jewellery." target="_blank" rel="noopener">Chat on WhatsApp</a>
 
-  <!-- Pouch Toast (No Auto Bag Open) -->
-  <div class="pouch-toast" id="pouchToast"><span>👝</span><span id="pouchMsg">Added to keepsake pouch</span></div>
+  <!-- Potli Toast (No Auto Bag Open) -->
+  <div class="pouch-toast" id="pouchToast"><span class="potli-icon">🎀</span><span id="pouchMsg">Added to alishora potli</span></div>
 
-  <!-- Quick View Modal -->
   <div class="overlay" id="qvOverlay"><div class="modal" id="qvBody"></div></div>
-
-  <!-- Swap Photos Modal -->
   <div class="overlay" id="photoOverlay">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -403,7 +346,6 @@
     </div>
   </div>
 
-  <!-- Bag Drawer (Opens ONLY on Bag / QR click) -->
   <div class="overlay" id="bagOverlay">
     <aside class="drawer">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -430,9 +372,7 @@
   </div>
 
   <script>
-    const BRAND = { name: "alishorajewels", upi: "Alisha • alishanawab@ptyes", wa: "919899924458" };
-
-    // Dummy / placeholder SVG jewellery images (replace anytime via Swap Photos or GitHub upload)
+    const WA_NUMBER = "919899924458";
     const fakeJewelImg = (title, accent) => "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" width="700" height="630" viewBox="0 0 700 630">
         <rect width="700" height="630" fill="#F3ECE1"/>
@@ -440,7 +380,6 @@
         <path d="M350 155 L445 285 L350 415 L255 285 Z" fill="#FAF6F0" stroke="${accent}" stroke-width="7"/>
         <circle cx="350" cy="285" r="24" fill="${accent}"/>
         <text x="350" y="520" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#2B1714">${title}</text>
-        <text x="350" y="556" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#5C534E">Dummy Preview • Replace Photo</text>
       </svg>
     `);
 
@@ -457,27 +396,19 @@
       { id: 102, badge: "SAVE ₹148 • SIGNATURE HAMPER", name: "Golden Keepsake Trio", desc: "Golden Heart 4-Piece Set + Golden Crystal Luxe Bangle with handwritten gift note.", price: 599 }
     ];
 
-    document.getElementById("brandName").textContent = BRAND.name;
-    document.getElementById("footBrand").textContent = BRAND.name.toUpperCase();
-    document.getElementById("footUpi").innerHTML = `${BRAND.upi}<br>WhatsApp: +91 98999 24458`;
-    document.getElementById("footCopy").textContent = `© 2027 ${BRAND.name.toUpperCase()}`;
-    document.getElementById("heroImg").src = PRODUCTS[0].img;
-    document.getElementById("heroTitle").textContent = PRODUCTS[0].name;
-    document.getElementById("heroPrice").textContent = `₹${PRODUCTS[0].price}`;
-
     let activeCat = "All", searchQuery = "", wishOnly = false, bag = [], wish = [], orders = [], toastTimer = null;
     const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
 
-    function showPouch(label) {
+    function showPotli(label) {
       const toast = document.getElementById("pouchToast");
       const bagBtn = document.getElementById("openBag");
-      document.getElementById("pouchMsg").textContent = `${label} added to pouch • Continue shopping`;
+      document.getElementById("pouchMsg").textContent = `${label} put in Alishora potli • Continue shopping`;
       toast.classList.add("show");
       bagBtn.classList.remove("pop-feedback");
       void bagBtn.offsetWidth;
       bagBtn.classList.add("pop-feedback");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
     }
 
     function openQuickView(id) {
@@ -517,7 +448,7 @@
       if (found) found.qty += 1;
       else bag.push({ key, name: item.name, size, price: item.price, qty: 1 });
       updateBagUI();
-      showPouch(`${item.name} (${size})`);
+      showPotli(`${item.name} (${size})`);
     }
 
     function addGift(gid) {
@@ -528,7 +459,7 @@
       if (found) found.qty += 1;
       else bag.push({ key, name: g.name, size: "Gift Box", price: g.price, qty: 1 });
       updateBagUI();
-      showPouch(g.name);
+      showPotli(g.name);
     }
 
     function changeQty(key, delta) {
@@ -548,8 +479,8 @@
       document.getElementById("bagList").innerHTML = bag.length
         ? bag.map(i => `<div class="bag-row"><div><strong>${i.name}</strong><br><small>${i.size} • ₹${i.price} × ${i.qty}</small></div><div class="qty"><button onclick="changeQty('${i.key}',-1)">-</button><span>${i.qty}</span><button onclick="changeQty('${i.key}',1)">+</button></div></div>`).join("")
         : `<p style="color:var(--muted);font-size:13px;">Your bag is empty.</p>`;
-      const msg = encodeURIComponent(`Hi ${BRAND.name}! I want to order:\n` + bag.map(i => `• ${i.name} (${i.size}) x${i.qty} = ₹${i.price * i.qty}`).join("\n") + `\nTotal: ₹${total}`);
-      document.getElementById("waCheckout").href = `https://wa.me/${BRAND.wa}?text=${msg}`;
+      const msg = encodeURIComponent(`Hi alishorajewels! I want to order:\n` + bag.map(i => `• ${i.name} (${i.size}) x${i.qty} = ₹${i.price * i.qty}`).join("\n") + `\nTotal: ₹${total}`);
+      document.getElementById("waCheckout").href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
     }
 
     function render() {
@@ -571,7 +502,7 @@
           <select class="size" id="size-${p.id}">${p.sizes.map(s => `<option>${s}</option>`).join("")}</select>
           <div class="card-actions">
             <button type="button" class="btn" onclick="addToBag(${p.id})">Add to Bag</button>
-            <a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/${BRAND.wa}?text=${encodeURIComponent('Hi! I want to order ' + p.name + ' - ₹' + p.price + ' (MRP ₹' + p.mrp + ')')}">WhatsApp</a>
+            <a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hi! I want to order ' + p.name + ' - ₹' + p.price + ' (MRP ₹' + p.mrp + ')')}">WhatsApp</a>
           </div>
         </article>`;
       }).join("");
@@ -626,7 +557,7 @@
     document.getElementById("rpPrintBtn").onclick = () => {
       const m = document.getElementById("rpMachine");
       m.classList.add("printing");
-      setTimeout(() => m.classList.remove("printing"), 900);
+      setTimeout(() => { m.classList.remove("printing"); window.print(); }, 700);
     };
 
     function renderPhotoSwap() {
@@ -637,7 +568,7 @@
       const file = input.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = e => { PRODUCTS[idx].img = e.target.result; if (idx === 0) document.getElementById("heroImg").src = e.target.result; render(); };
+      reader.onload = e => { PRODUCTS[idx].img = e.target.result; render(); };
       reader.readAsDataURL(file);
     }
 
@@ -657,9 +588,10 @@
       bag = [];
       updateBagUI();
       renderSales();
+      document.getElementById("salesSection").classList.add("open");
       openBill(0);
       document.getElementById("bagOverlay").classList.remove("open");
-      showPouch("Order saved & receipt ready");
+      showPotli("Order saved & thermal bill ready");
     };
 
     document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; render(); });
