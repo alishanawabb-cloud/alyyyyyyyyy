@@ -6,7 +6,7 @@
   <title>alishorajewels | Waterproof 18K Gold Stainless Steel Jewellery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --cream: #FAF6F0;
@@ -20,36 +20,35 @@
       --accent: #C2410C;
       --serif: "Playfair Display", Georgia, serif;
       --sans: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --ease-io: cubic-bezier(0.45, 0, 0.55, 1);
+      --silk: cubic-bezier(0.22, 1, 0.36, 1);
+      --snap: cubic-bezier(0.18, 1.32, 0.32, 1);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); overflow-x: hidden; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-variant-numeric: tabular-nums; overflow-x: hidden; }
 
-    /* Announcement & Sticky Header */
-    .announce {
-      background: var(--espresso); color: #F5EFEA; text-align: center;
-      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
-      padding: 9px 14px; border-bottom: 1px solid rgba(226, 192, 125, 0.3);
+    @keyframes poseIn {
+      0% { opacity: 0; transform: translate3d(10px, 16px, 0) scale(0.97); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
-    header.hdr {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(250, 246, 240, 0.96); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
+    @keyframes sparkFloat {
+      0%, 100% { opacity: 0.4; transform: scale(0.85) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
     }
-    .hdr-inner {
-      max-width: 1200px; margin: 0 auto; padding: 14px 22px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    @keyframes printerHum {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(0.8px); }
     }
-    .brand {
-      font-family: var(--serif); font-size: 21px; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); text-decoration: none;
-    }
-    .nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .nav-link, .nav-btn {
-      background: none; border: none; padding: 4px 2px; font-family: var(--sans);
-      font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap;
-    }
+
+    .announce { background: var(--espresso); color: #F5EFEA; text-align: center; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; padding: 9px 14px; border-bottom: 1px solid rgba(226, 192, 125, 0.3); }
+    header.hdr { position: sticky; top: 0; z-index: 40; background: rgba(250,246,240,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .hdr-inner { max-width: 1200px; margin: 0 auto; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--gold); }
+    .brand-name { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+    .nav { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .nav-link, .nav-btn { background: none; border: none; padding: 4px 2px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
     .nav-link:hover, .nav-btn:hover { color: var(--gold); }
     #openBag { background: var(--espresso); color: #FFF; padding: 8px 15px; border-radius: 999px; }
 
@@ -58,58 +57,42 @@
     .sec-title { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 40px); font-weight: 600; text-align: center; margin: 0 0 10px; }
     .sec-sub { text-align: center; color: var(--muted); font-size: 13.5px; max-width: 620px; margin: 0 auto 28px; }
 
-    /* Buttons */
-    .btn, .btn-ghost, .btn-wa {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; padding: 11px 18px; border-radius: 999px; cursor: pointer; text-decoration: none;
-    }
+    .btn, .btn-ghost, .btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 18px; border-radius: 999px; cursor: pointer; text-decoration: none; transition: transform 160ms var(--snap); }
+    .btn:active, .btn-ghost:active, .btn-wa:active { transform: scale(0.96); }
     .btn { background: var(--espresso); color: #FFF; border: 1px solid var(--espresso); }
     .btn-ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
     .btn-wa { background: var(--accent); color: #FFF; border: 1px solid var(--accent); }
     .btn-sm { padding: 7px 13px; font-size: 10px; }
 
-    /* Hero */
-    .hero { text-align: center; padding: 54px 0 36px; }
-    .pill {
-      display: inline-block; border: 1px solid var(--gold-soft); background: #FFF;
-      padding: 6px 14px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
-      letter-spacing: 0.12em; text-transform: uppercase; color: var(--espresso);
-    }
-    .hero h1 { font-family: var(--serif); font-size: clamp(34px, 4.6vw, 54px); line-height: 1.1; margin: 16px auto; max-width: 720px; }
-    .hero p { color: var(--muted); line-height: 1.75; margin: 0 auto 24px; max-width: 560px; }
-    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    /* Hero + Featured Box */
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; padding: 48px 0 36px; }
+    .pill { display: inline-block; border: 1px solid var(--gold-soft); background: #FFF; padding: 6px 14px; border-radius: 999px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--espresso); }
+    .hero h1 { font-family: var(--serif); font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08; margin: 14px 0; }
+    .hero p { color: var(--muted); line-height: 1.75; margin: 0 0 22px; max-width: 520px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: 0 10px 28px rgba(28,25,23,0.06); position: relative; overflow: hidden; }
+    .hero-box img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 14px; background: #EFECE6; display: block; }
+    .hero-spark { position: absolute; top: 28px; right: 28px; color: var(--gold); font-size: 16px; pointer-events: none; animation: sparkFloat 3.2s var(--ease-io) infinite; }
+    .hero-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12.5px; font-weight: 600; }
 
     /* Trust Ribbon */
-    .trust-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 10px 0 38px; border-bottom: 1px solid var(--line); }
+    .trust-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 18px 0 36px; border-bottom: 1px solid var(--line); }
     .trust-pill { background: var(--card); border: 1px solid var(--gold-soft); border-radius: 14px; padding: 12px 14px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--espresso); }
     .trust-pill small { display: block; font-weight: 400; color: var(--muted); font-size: 11px; margin-top: 2px; }
 
-    /* Search & Category Bar */
+    /* Controls & Grid */
     .controls { display: flex; flex-direction: column; gap: 14px; margin-bottom: 26px; }
     .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .search { width: 100%; max-width: 440px; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13.5px; }
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
     .tab { background: var(--card); border: 1px solid var(--line); color: var(--ink); padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .tab.active { background: var(--espresso); color: #FFF; border-color: var(--espresso); }
-
-    /* Product Grid */
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px;
-      display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 16px rgba(28,25,23,0.04);
-    }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 16px rgba(28,25,23,0.04); }
     .pic-wrap { position: relative; cursor: pointer; overflow: hidden; border-radius: 12px; }
     .pic { width: 100%; aspect-ratio: 4 / 3.6; object-fit: cover; border-radius: 12px; background: #EFECE6; display: block; }
-    .tag-chip {
-      position: absolute; top: 10px; left: 10px; background: rgba(43,23,20,0.88); color: #F5EFEA;
-      font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px;
-    }
-    .wish-btn {
-      position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%;
-      background: rgba(255,255,255,0.92); border: 1px solid var(--line); cursor: pointer;
-      display: grid; place-items: center; font-size: 15px; color: var(--muted);
-    }
+    .tag-chip { position: absolute; top: 10px; left: 10px; background: rgba(43,23,20,0.88); color: #F5EFEA; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
+    .wish-btn { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.92); border: 1px solid var(--line); cursor: pointer; display: grid; place-items: center; font-size: 15px; color: var(--muted); }
     .wish-btn.liked { color: #BE123C; border-color: #FECDD3; background: #FFF1F2; }
     .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
     .card h3 { font-family: var(--serif); font-size: 18px; margin: 0; }
@@ -121,26 +104,18 @@
     .size { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--cream); font-size: 12px; }
     .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
 
-    /* Curated Gift Combos */
+    /* Gift Combos, Promise, Reviews, FAQ */
     .gift-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .gift-card {
-      background: linear-gradient(135deg, #FFFFFF 0%, #F7EFE4 100%);
-      border: 1px solid var(--gold-soft); border-radius: 20px; padding: 24px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-    }
+    .gift-card { background: linear-gradient(135deg, #FFFFFF 0%, #F7EFE4 100%); border: 1px solid var(--gold-soft); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
     .gift-badge { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
     .gift-card h3 { font-family: var(--serif); font-size: 22px; margin: 4px 0; }
     .gift-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
-
-    /* Promise & Reviews */
     .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .info-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; text-align: center; box-shadow: 0 6px 20px rgba(28,25,23,0.04); }
     .info-card h3 { font-family: var(--serif); font-size: 18px; margin: 0 0 8px; }
     .info-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
     .stars { color: var(--gold); letter-spacing: 0.14em; margin-bottom: 10px; font-size: 13px; }
     .rev-author { display: block; margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--ink); }
-
-    /* FAQ */
     .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
     details.faq-item { background: var(--card); border: 1px solid var(--line); border-left: 4px solid #9F4A54; border-radius: 14px; padding: 18px 22px; }
     details.faq-item summary { font-family: var(--serif); font-size: 17px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -148,59 +123,70 @@
     details.faq-item[open] summary::after { content: "−"; }
     details.faq-item p { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
 
-    /* Sales Section */
+    /* Sales Analytics + Bars */
     #salesSection { display: none; padding: 40px 0; border-bottom: 1px solid var(--line); }
-    #salesSection.open { display: block; }
+    #salesSection.open { display: block; animation: poseIn 280ms var(--silk) both; }
     .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
     .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
     .kpi.dark { background: var(--espresso); color: #FFF; }
     .kpi small { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.78; }
     .kpi strong { display: block; font-family: var(--serif); font-size: 28px; margin-top: 6px; }
-    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; overflow-x: auto; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 16px; overflow-x: auto; }
+    .bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-items: end; height: 130px; padding-top: 12px; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; font-size: 10.5px; }
+    .bar { width: 100%; max-width: 40px; background: var(--gold); border-radius: 6px 6px 0 0; min-height: 8px; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
     th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
 
-    /* Footer & Floating WhatsApp */
+    /* Thermal Receipt Printer */
+    .rp-wrap { display: none; margin: 12px auto 24px; width: 100%; max-width: 340px; }
+    .rp-wrap.open { display: block; animation: poseIn 280ms var(--silk) both; }
+    .rp-machine { position: relative; border-radius: 26px; padding: 16px 16px 32px; color: #F5EFEA; background: linear-gradient(180deg, #3D211D 0%, #2B1714 52%, #1D0F0D 100%); border: 1px solid rgba(226,192,125,0.35); }
+    .rp-machine.printing { animation: printerHum 0.22s linear infinite; }
+    .rp-screen { display: flex; align-items: center; justify-content: space-between; height: 64px; border-radius: 16px; background: #140A08; padding: 0 16px; }
+    .rp-total { font-size: 22px; font-weight: 600; color: #E2C07D; }
+    .rp-action { margin-top: 12px; width: 100%; height: 42px; border: none; border-radius: 13px; cursor: pointer; background: linear-gradient(180deg, #FFF9EE, #EFE0C2); color: var(--espresso); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .rp-paper { background: linear-gradient(180deg, #F4EFE4, #FFFDF9 45%, #F7F2E7); padding: 18px 16px 22px; font-family: var(--mono); font-size: 11.5px; line-height: 18px; color: #2A2926; border-radius: 0 0 12px 12px; box-shadow: 0 12px 24px rgba(0,0,0,0.14); }
+    .rp-rule { margin: 8px 0; border-top: 1px dashed rgba(42,41,38,0.35); }
+    .rp-row { display: flex; justify-content: space-between; gap: 10px; }
+    .rp-foot-btns { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+
+    /* Footer & Overlays */
     footer.ftr { background: var(--espresso); color: #F5EFEA; padding: 44px 0 34px; }
     .ftr-grid { max-width: 1200px; margin: 0 auto; padding: 0 22px 26px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; border-bottom: 1px solid rgba(255,255,255,0.14); }
     .ftr h3 { font-family: var(--serif); color: #E2C07D; margin: 0 0 10px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
     .ftr a { display: block; color: rgba(245,239,234,0.85); text-decoration: none; font-size: 13px; margin-bottom: 6px; }
     .ftr-base { max-width: 1200px; margin: 0 auto; padding: 16px 22px 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: rgba(245,239,234,0.7); }
-    .wa-float {
-      position: fixed; right: 20px; bottom: 20px; z-index: 45;
-      background: var(--espresso); color: #F5EFEA; border: 1px solid var(--gold);
-      padding: 11px 18px; border-radius: 999px; text-decoration: none;
-      font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-      box-shadow: 0 10px 24px rgba(28,25,23,0.22);
-    }
+    .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 45; background: var(--espresso); color: #F5EFEA; border: 1px solid var(--gold); padding: 11px 18px; border-radius: 999px; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
 
-    /* Pouch Toast (No Auto Bag Open) */
     .pouch-toast {
       position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 120px) scale(0.92);
       background: var(--espresso); color: #F5EFEA; border: 1px solid var(--gold);
       padding: 12px 20px; border-radius: 999px; display: flex; align-items: center; gap: 10px;
       font-size: 12.5px; font-weight: 500; box-shadow: 0 14px 30px rgba(28,25,23,0.28);
       opacity: 0; pointer-events: none; z-index: 80;
-      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+      transition: transform 320ms var(--silk), opacity 260ms ease;
     }
     .pouch-toast.show { transform: translate(-50%, 0) scale(1); opacity: 1; }
 
-    /* Overlays & Bag Drawer */
     .overlay { position: fixed; inset: 0; background: rgba(28,25,23,0.58); display: none; z-index: 70; }
     .overlay.open { display: flex; }
-    .drawer { margin-left: auto; width: min(430px, 100%); height: 100%; background: var(--cream); padding: 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
-    .modal { margin: auto; width: min(600px, calc(100% - 28px)); background: var(--cream); border-radius: 18px; padding: 24px; max-height: 90vh; overflow-y: auto; }
+    .drawer { margin-left: auto; width: min(440px, 100%); height: 100%; background: var(--cream); padding: 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+    .modal { margin: auto; width: min(640px, calc(100% - 28px)); background: var(--cream); border-radius: 18px; padding: 24px; max-height: 90vh; overflow-y: auto; }
+    .qv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
+    .qv-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; background: #EFECE6; }
     .bag-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
     .qty { display: inline-flex; align-items: center; gap: 8px; }
     .qty button { width: 26px; height: 26px; border: 1px solid var(--line); background: #FFF; border-radius: 6px; cursor: pointer; }
-    .upi-box { background: #FFF; border: 1px solid var(--gold-soft); border-radius: 14px; padding: 14px; text-align: center; font-size: 12.5px; }
+    .qr-box { background: #FFF; border: 1px solid var(--gold-soft); border-radius: 14px; padding: 14px; text-align: center; display: grid; gap: 6px; }
+    .qr-box img { width: 150px; height: 150px; object-fit: contain; margin: 0 auto; border-radius: 10px; background: #FAF6F0; }
     .form { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
     .form input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); background: #FFF; border-radius: 10px; font-size: 13px; }
     .photo-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
 
     @media (max-width: 900px) {
-      .grid, .gift-grid, .cards-3, .kpis, .ftr-grid { grid-template-columns: 1fr; }
+      .hero, .grid, .gift-grid, .cards-3, .kpis, .ftr-grid, .qv-grid { grid-template-columns: 1fr; }
       .trust-strip { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -210,7 +196,7 @@
 
   <header class="hdr">
     <div class="hdr-inner">
-      <a href="#top" class="brand">alishorajewels</a>
+      <a href="#top" class="brand"><span id="logoSlot">✦</span><span class="brand-name" id="brandName"></span></a>
       <nav class="nav">
         <a href="#collection" class="nav-link">Collection</a>
         <a href="#gifts" class="nav-link">Gift Sets</a>
@@ -225,33 +211,60 @@
   </header>
 
   <main id="top" class="wrap">
-    <!-- Sales Section -->
+    <!-- Sales & Thermal Receipt Printer -->
     <section id="salesSection">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <h2 class="sec-title" style="text-align:left;margin:0;">Sales &amp; Orders Analytics</h2>
-        <button type="button" class="btn-ghost btn-sm" id="hideSales">Close</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-sm" id="exportCsv">Export CSV</button>
+          <button type="button" class="btn-ghost btn-sm" id="hideSales">Close</button>
+        </div>
       </div>
       <div class="kpis" id="kpiCards"></div>
       <div class="panel">
+        <strong style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Revenue by Piece (₹)</strong>
+        <div class="bars" id="revBars"></div>
+      </div>
+      <div class="panel">
         <table>
-          <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>UTR</th><th>Total</th></tr></thead>
+          <thead><tr><th>Invoice</th><th>Customer</th><th>Items</th><th>UTR</th><th>Total</th><th>Status</th><th>Bill</th></tr></thead>
           <tbody id="orderRows"></tbody>
         </table>
       </div>
-    </section>
-
-    <!-- Hero -->
-    <section class="hero">
-      <span class="pill">Anti-Tarnish • Waterproof 18K PVD</span>
-      <h1>Everyday luxury, <em>crafted to stay golden.</em></h1>
-      <p>18K champagne-gold stainless steel jewellery designed for Indian weather—shop directly, order on WhatsApp, or pay via Paytm UPI.</p>
-      <div class="hero-actions">
-        <a href="#collection" class="btn">Explore Collection</a>
-        <button type="button" class="btn-ghost" id="heroUpiBtn">Pay via UPI</button>
+      <div class="rp-wrap" id="receiptPrinter">
+        <div class="rp-machine" id="rpMachine">
+          <div class="rp-screen">
+            <div><small>THERMAL BILL</small><span style="font-size:12px;">alishorajewels</span></div>
+            <div class="rp-total" id="rpTotal">₹0</div>
+          </div>
+          <button type="button" class="rp-action" id="rpPrintBtn">Print Receipt</button>
+        </div>
+        <div class="rp-paper" id="rpPaper"></div>
+        <div class="rp-foot-btns">
+          <button type="button" class="btn-ghost btn-sm" id="rpCloseBtn">Hide Printer</button>
+        </div>
       </div>
     </section>
 
-    <!-- Trust Strip -->
+    <!-- Hero + Showcase -->
+    <section class="hero">
+      <div>
+        <span class="pill">Anti-Tarnish • Waterproof 18K PVD</span>
+        <h1>Everyday luxury, <em>crafted to stay golden.</em></h1>
+        <p>18K champagne-gold stainless steel jewellery designed for Indian weather—shop directly, order on WhatsApp, or pay via Paytm UPI.</p>
+        <div class="hero-actions">
+          <a href="#collection" class="btn">Explore Collection</a>
+          <button type="button" class="btn-ghost" id="heroQr">Pay via UPI QR</button>
+        </div>
+      </div>
+      <div class="hero-box">
+        <span class="hero-spark" aria-hidden="true">✦</span>
+        <img id="heroImg" alt="alishorajewels featured piece" />
+        <div class="hero-meta"><span id="heroTitle"></span><span id="heroPrice"></span></div>
+      </div>
+    </section>
+
+    <!-- Trust Ribbon -->
     <div class="trust-strip">
       <div class="trust-pill">18K Gold PVD<small>Long-lasting champagne tone</small></div>
       <div class="trust-pill">Water &amp; Sweat Proof<small>Safe for daily humid weather</small></div>
@@ -259,7 +272,7 @@
       <div class="trust-pill">Gift-Ready Box<small>Includes care card &amp; pouch</small></div>
     </div>
 
-    <!-- Curated Collection -->
+    <!-- Collection -->
     <section class="sec" id="collection">
       <h2 class="sec-title">Curated Collection</h2>
       <p class="sec-sub">Click any photo for details, save favourites with ♡, or add straight to your bag.</p>
@@ -273,14 +286,14 @@
       <div class="grid" id="grid"></div>
     </section>
 
-    <!-- Curated Gift Combos -->
+    <!-- Gift Combos -->
     <section class="sec" id="gifts">
       <h2 class="sec-title">Curated Gift Combos</h2>
       <p class="sec-sub">Thoughtful pairings with complimentary gift wrapping and handwritten note.</p>
       <div class="gift-grid" id="giftGrid"></div>
     </section>
 
-    <!-- The Alishora Promise -->
+    <!-- Promise -->
     <section class="sec" id="promise">
       <h2 class="sec-title">The Alishora Promise</h2>
       <p class="sec-sub">Every piece is built for daily wear without fading or discomfort.</p>
@@ -291,22 +304,22 @@
       </div>
     </section>
 
-    <!-- Customer Love -->
+    <!-- Reviews -->
     <section class="sec" id="reviews">
       <h2 class="sec-title">Customer Love</h2>
       <p class="sec-sub">Notes from buyers across India.</p>
       <div class="cards-3">
-        <article class="info-card"><div class="stars">★★★★★</div><p>“Butterfly Glow Necklace and Clover Set both look like fine jewellery.”</p><span class="rev-author">— Rizwana Nawab., New Delhi</span></article>
-        <article class="info-card"><div class="stars">★★★★★</div><p>“The 4-piece heart set is effortless to gift and stays bright.”</p><span class="rev-author">— Aaniya Akhtar., Delhi</span></article>
-        <article class="info-card"><div class="stars">★★★★★</div><p>“Crystal Luxe Bangle still looks new after daily wear.”</p><span class="rev-author">— Sajal., bengluru</span></article>
+        <article class="info-card"><div class="stars">★★★★★</div><p>“Butterfly Glow Necklace and Clover Set both look like fine jewellery.”</p><span class="rev-author">— Priya S., New Delhi</span></article>
+        <article class="info-card"><div class="stars">★★★★★</div><p>“The 4-piece heart set is effortless to gift and stays bright.”</p><span class="rev-author">— Ananya R., Mumbai</span></article>
+        <article class="info-card"><div class="stars">★★★★★</div><p>“Crystal Luxe Bangle still looks new after daily wear.”</p><span class="rev-author">— Sneha K., Bengaluru</span></article>
       </div>
     </section>
 
-    <!-- Care & Order FAQ -->
+    <!-- FAQ -->
     <section class="sec" id="faq" style="border-bottom:none;">
       <h2 class="sec-title">Care &amp; Order FAQ</h2>
       <div class="faq-list">
-        <details class="faq-item" open><summary>1. How do I place my order?</summary><p>Add pieces to your bag for Paytm UPI + UTR billing, or click “WhatsApp” on any card for direct assistance.</p></details>
+        <details class="faq-item" open><summary>1. How do I place my order?</summary><p>Add pieces to your bag for Paytm UPI QR + UTR billing, or click “WhatsApp” on any card for direct assistance.</p></details>
         <details class="faq-item"><summary>2. How fast is delivery across India?</summary><p>Orders are dispatched within 24–48 hours and delivered in 3–6 working days via tracked courier.</p></details>
         <details class="faq-item"><summary>3. How should I care for 18K PVD stainless steel?</summary><p>Wipe gently with a soft dry cloth after use and store in the keepsake pouch away from direct perfume spray.</p></details>
       </div>
@@ -315,17 +328,20 @@
 
   <footer class="ftr">
     <div class="ftr-grid">
-      <div><h3>ALISHORAJEWELS</h3><p style="margin:0;font-size:13px;opacity:0.85;">Golden &amp; champagne anti-tarnish jewellery crafted for everyday luxury.</p></div>
+      <div><h3 id="footBrand"></h3><p style="margin:0;font-size:13px;opacity:0.85;">Golden &amp; champagne anti-tarnish jewellery crafted for everyday luxury.</p></div>
       <div><h3>EXPLORE</h3><a href="#collection">Collection</a><a href="#gifts">Gift Combos</a><a href="#reviews">Customer Reviews</a><a href="#faq">Care &amp; FAQ</a></div>
-      <div><h3>UPI &amp; SUPPORT</h3><span style="font-size:13px;opacity:0.9;">Alisha • alishanawab@ptyes<br>WhatsApp: +91 98999 24458</span></div>
+      <div><h3>UPI &amp; SUPPORT</h3><span id="footUpi" style="font-size:13px;opacity:0.9;"></span></div>
     </div>
-    <div class="ftr-base"><span>© 2027 ALISHORAJEWELS</span><span>NEW DELHI, INDIA</span></div>
+    <div class="ftr-base"><span id="footCopy"></span><span>NEW DELHI, INDIA</span></div>
   </footer>
 
   <a class="wa-float" href="https://wa.me/919899924458?text=Hi%20alishorajewels!%20I%20want%20to%20enquire%20about%20your%20anti-tarnish%20jewellery." target="_blank" rel="noopener">Chat on WhatsApp</a>
 
-  <!-- Pouch Toast -->
+  <!-- Pouch Toast (No Auto Bag Open) -->
   <div class="pouch-toast" id="pouchToast"><span>👝</span><span id="pouchMsg">Added to keepsake pouch</span></div>
+
+  <!-- Quick View Modal -->
+  <div class="overlay" id="qvOverlay"><div class="modal" id="qvBody"></div></div>
 
   <!-- Swap Photos Modal -->
   <div class="overlay" id="photoOverlay">
@@ -334,12 +350,11 @@
         <strong style="font-family:var(--serif);font-size:22px;">Swap Product Photos</strong>
         <button type="button" class="tab" id="closePhotos">Close</button>
       </div>
-      <p style="font-size:12.5px;color:var(--muted);margin-top:0;">Choose photos from your device to preview them on your website cards.</p>
       <div id="photoList"></div>
     </div>
   </div>
 
-  <!-- Bag Drawer (Opens ONLY on Bag click) -->
+  <!-- Bag Drawer (Opens ONLY on Bag / QR click) -->
   <div class="overlay" id="bagOverlay">
     <aside class="drawer">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -349,16 +364,16 @@
       <div id="shipNote" style="font-size:12px;color:var(--muted);"></div>
       <div id="bagList"></div>
       <div style="display:flex;justify-content:space-between;font-weight:700;"><span>Total</span><span id="bagTotal">₹0</span></div>
-      <div class="upi-box">
-        <strong style="letter-spacing:0.1em;text-transform:uppercase;font-size:11px;">Paytm UPI ID</strong>
-        <div style="font-weight:600;color:var(--espresso);margin:4px 0;">alishanawab@ptyes</div>
-        <small style="color:var(--muted);">Pay total via any UPI app and enter UTR below or order on WhatsApp.</small>
+      <div class="qr-box">
+        <strong style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">Paytm UPI QR</strong>
+        <img id="upiQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi%3A%2F%2Fpay%3Fpa%3Dalishanawab%40ptyes%26pn%3Dalishorajewels%26cu%3DINR" alt="UPI QR Code" />
+        <small style="color:var(--espresso);font-weight:600;">alishanawab@ptyes</small>
       </div>
       <form class="form" id="orderForm">
         <input id="custName" placeholder="Your Full Name" required />
         <input id="custPhone" placeholder="Phone / WhatsApp Number" required />
-        <input id="custAddr" placeholder="Complete Delivery Address & Pincode" required />
-        <input id="custUtr" placeholder="12-digit UPI UTR (optional if ordering via WhatsApp)" />
+        <input id="custAddr" placeholder="Delivery Address & Pincode" required />
+        <input id="custUtr" placeholder="12-digit UPI UTR (optional)" />
         <button type="submit" class="btn">Confirm UPI Order</button>
       </form>
       <a class="btn-wa" id="waCheckout" target="_blank" rel="noopener">Order Bag on WhatsApp</a>
@@ -366,7 +381,7 @@
   </div>
 
   <script>
-    const WA_NUMBER = "919899924458";
+    const BRAND = { name: "alishorajewels", upi: "Alisha • alishanawab@ptyes", wa: "919899924458" };
     const PRODUCTS = [
       { id: 1, name: "Butterfly Glow Necklace", altName: "Golden Butterfly Elegance Necklace", cat: "Necklaces", tag: "Anti-Tarnish", price: 299, mrp: 499, note: "Anti-tarnish golden butterfly necklace for everyday wear", sizes: ["Standard", "Adjustable"], img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700&q=80" },
       { id: 2, name: "Golden Clover Elegance Set", altName: "Necklace + Earring Combo", cat: "Sets", tag: "Combo Set", price: 399, mrp: 699, note: "Anti-tarnish golden clover necklace & earring combo", sizes: ["Standard", "Adjustable"], img: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700&q=80" },
@@ -375,11 +390,18 @@
       { id: 5, name: "Golden Black Stone Leaf Bracelet", altName: "Anti-Tarnish Leaf Bracelet", cat: "Bracelets", tag: "Anti-Tarnish", price: 299, mrp: 499, note: "Golden leaf bracelet accented with black stone", sizes: ["Adjustable"], img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700&q=80" },
       { id: 6, name: "Golden Crystal Vine Bracelet", altName: "Anti-Tarnish Vine Bracelet", cat: "Bracelets", tag: "Anti-Tarnish", price: 249, mrp: 499, note: "Delicate golden crystal vine bracelet for effortless layering", sizes: ["Adjustable"], img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700&q=80" }
     ];
-
     const GIFTS = [
       { id: 101, badge: "SAVE ₹99 • FREE GIFT BOX", name: "Everyday Glow Duo", desc: "Butterfly Glow Necklace + Golden Crystal Vine Bracelet packed in a signature ribbon box.", price: 449 },
       { id: 102, badge: "SAVE ₹148 • SIGNATURE HAMPER", name: "Golden Keepsake Trio", desc: "Golden Heart 4-Piece Set + Golden Crystal Luxe Bangle with handwritten gift note.", price: 599 }
     ];
+
+    document.getElementById("brandName").textContent = BRAND.name;
+    document.getElementById("footBrand").textContent = BRAND.name.toUpperCase();
+    document.getElementById("footUpi").innerHTML = `${BRAND.upi}<br>WhatsApp: +91 98999 24458`;
+    document.getElementById("footCopy").textContent = `© 2027 ${BRAND.name.toUpperCase()}`;
+    document.getElementById("heroImg").src = PRODUCTS[0].img;
+    document.getElementById("heroTitle").textContent = PRODUCTS[0].name;
+    document.getElementById("heroPrice").textContent = `₹${PRODUCTS[0].price}`;
 
     let activeCat = "All", searchQuery = "", wishOnly = false, bag = [], wish = [], orders = [], toastTimer = null;
     const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
@@ -390,6 +412,27 @@
       toast.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function openQuickView(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("qvBody").innerHTML = `
+        <div class="qv-grid">
+          <img src="${p.img}" alt="${p.name}" />
+          <div>
+            <small style="color:var(--gold);font-weight:700;letter-spacing:0.12em;">${p.tag}</small>
+            <h3 style="font-family:var(--serif);font-size:24px;margin:6px 0;">${p.name}</h3>
+            <p style="font-size:12.5px;color:var(--gold);margin:0 0 8px;">${p.altName}</p>
+            <div style="font-size:18px;font-weight:700;margin-bottom:10px;">₹${p.price} <span class="mrp">₹${p.mrp}</span></div>
+            <p style="font-size:13px;color:var(--muted);">${p.note}</p>
+            <div style="display:flex;gap:8px;margin-top:16px;">
+              <button type="button" class="btn" onclick="addToBag(${p.id});document.getElementById('qvOverlay').classList.remove('open')">Add to Bag</button>
+              <button type="button" class="btn-ghost" onclick="document.getElementById('qvOverlay').classList.remove('open')">Close</button>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById("qvOverlay").classList.add("open");
     }
 
     function toggleWish(id) {
@@ -439,75 +482,92 @@
       document.getElementById("bagList").innerHTML = bag.length
         ? bag.map(i => `<div class="bag-row"><div><strong>${i.name}</strong><br><small>${i.size} • ₹${i.price} × ${i.qty}</small></div><div class="qty"><button onclick="changeQty('${i.key}',-1)">-</button><span>${i.qty}</span><button onclick="changeQty('${i.key}',1)">+</button></div></div>`).join("")
         : `<p style="color:var(--muted);font-size:13px;">Your bag is empty.</p>`;
-      const msg = encodeURIComponent(`Hi alishorajewels! I want to order:\n` + bag.map(i => `• ${i.name} (${i.size}) x${i.qty} = ₹${i.price * i.qty}`).join("\n") + `\nTotal: ₹${total}`);
-      document.getElementById("waCheckout").href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+      const msg = encodeURIComponent(`Hi ${BRAND.name}! I want to order:\n` + bag.map(i => `• ${i.name} (${i.size}) x${i.qty} = ₹${i.price * i.qty}`).join("\n") + `\nTotal: ₹${total}`);
+      document.getElementById("waCheckout").href = `https://wa.me/${BRAND.wa}?text=${msg}`;
     }
 
     function render() {
       document.getElementById("catTabs").innerHTML = cats.map(c => `<button type="button" class="tab ${c === activeCat ? "active" : ""}" onclick="activeCat='${c}';render()">${c}</button>`).join("");
       const q = searchQuery.toLowerCase();
-      const filtered = PRODUCTS.filter(p =>
-        (activeCat === "All" || p.cat === activeCat) &&
-        (!wishOnly || wish.includes(p.id)) &&
-        (p.name.toLowerCase().includes(q) || p.altName.toLowerCase().includes(q) || p.note.toLowerCase().includes(q))
-      );
+      const filtered = PRODUCTS.filter(p => (activeCat === "All" || p.cat === activeCat) && (!wishOnly || wish.includes(p.id)) && (p.name.toLowerCase().includes(q) || p.altName.toLowerCase().includes(q) || p.note.toLowerCase().includes(q)));
       document.getElementById("grid").innerHTML = filtered.map(p => {
         const liked = wish.includes(p.id);
         return `
         <article class="card">
-          <div class="pic-wrap">
+          <div class="pic-wrap" onclick="openQuickView(${p.id})">
             <img class="pic" src="${p.img}" alt="${p.name}" />
             <span class="tag-chip">${p.tag}</span>
-            <button type="button" class="wish-btn ${liked ? "liked" : ""}" onclick="toggleWish(${p.id})">${liked ? "♥" : "♡"}</button>
+            <button type="button" class="wish-btn ${liked ? "liked" : ""}" onclick="event.stopPropagation();toggleWish(${p.id})">${liked ? "♥" : "♡"}</button>
           </div>
-          <div class="card-top">
-            <h3>${p.name}</h3>
-            <div class="price-box"><span class="price">₹${p.price}</span><span class="mrp">₹${p.mrp}</span></div>
-          </div>
+          <div class="card-top"><h3>${p.name}</h3><div class="price-box"><span class="price">₹${p.price}</span><span class="mrp">₹${p.mrp}</span></div></div>
           <p class="sub-name">${p.altName}</p>
           <p class="note">${p.note}</p>
           <select class="size" id="size-${p.id}">${p.sizes.map(s => `<option>${s}</option>`).join("")}</select>
           <div class="card-actions">
             <button type="button" class="btn" onclick="addToBag(${p.id})">Add to Bag</button>
-            <a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hi! I want to order ' + p.name + ' - ₹' + p.price + ' (MRP ₹' + p.mrp + ')')}">WhatsApp</a>
+            <a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/${BRAND.wa}?text=${encodeURIComponent('Hi! I want to order ' + p.name + ' - ₹' + p.price + ' (MRP ₹' + p.mrp + ')')}">WhatsApp</a>
           </div>
         </article>`;
       }).join("");
 
       document.getElementById("giftGrid").innerHTML = GIFTS.map(g => `
         <article class="gift-card">
-          <div>
-            <span class="gift-badge">${g.badge}</span>
-            <h3>${g.name}</h3>
-            <p class="note">${g.desc}</p>
-          </div>
-          <div class="gift-foot">
-            <strong style="font-size:18px;">₹${g.price}</strong>
-            <button type="button" class="btn" onclick="addGift(${g.id})">Add Gift Combo</button>
-          </div>
+          <div><span class="gift-badge">${g.badge}</span><h3>${g.name}</h3><p class="note">${g.desc}</p></div>
+          <div class="gift-foot"><strong style="font-size:18px;">₹${g.price}</strong><button type="button" class="btn" onclick="addGift(${g.id})">Add Gift Combo</button></div>
         </article>`).join("");
+    }
+
+    function openBill(idx) {
+      const o = orders[idx];
+      if (!o) return;
+      document.getElementById("rpTotal").textContent = `₹${o.total}`;
+      document.getElementById("rpPaper").innerHTML = `
+        <div style="text-align:center;font-weight:700;">ALISHORAJEWELS</div>
+        <div style="text-align:center;font-size:10.5px;">Invoice: ${o.id} • ${o.status}</div>
+        <div class="rp-rule"></div>
+        <div class="rp-row"><span>Customer</span><span>${o.name}</span></div>
+        <div class="rp-row"><span>UTR</span><span>${o.utr || "WhatsApp"}</span></div>
+        <div class="rp-rule"></div>
+        <div>${o.items}</div>
+        <div class="rp-rule"></div>
+        <div class="rp-row"><strong>TOTAL</strong><strong>₹${o.total}</strong></div>`;
+      document.getElementById("receiptPrinter").classList.add("open");
     }
 
     function renderSales() {
       const rev = orders.reduce((s, o) => s + o.total, 0);
       document.getElementById("kpiCards").innerHTML = `
-        <div class="kpi dark"><small>Total Revenue</small><strong>₹${rev}</strong></div>
+        <div class="kpi dark"><small>Revenue</small><strong>₹${rev}</strong></div>
         <div class="kpi"><small>Orders</small><strong>${orders.length}</strong></div>
-        <div class="kpi"><small>Products Live</small><strong>${PRODUCTS.length}</strong></div>
-        <div class="kpi"><small>Free Ship Limit</small><strong>₹499</strong></div>`;
+        <div class="kpi"><small>Products</small><strong>${PRODUCTS.length}</strong></div>
+        <div class="kpi"><small>Free Ship</small><strong>₹499</strong></div>`;
+      const maxP = Math.max(...PRODUCTS.map(p => p.price), 1);
+      document.getElementById("revBars").innerHTML = PRODUCTS.map(p => `<div class="bar-col"><div class="bar" style="height:${Math.round((p.price / maxP) * 90)}px"></div><span>₹${p.price}</span></div>`).join("");
       document.getElementById("orderRows").innerHTML = orders.length
-        ? orders.map(o => `<tr><td>${o.id}</td><td>${o.name}<br><small>${o.phone}</small></td><td>${o.items}</td><td>${o.utr || "WhatsApp"}</td><td>₹${o.total}</td></tr>`).join("")
-        : `<tr><td colspan="5" style="color:var(--muted);">No confirmed orders yet.</td></tr>`;
+        ? orders.map((o, i) => `<tr><td>${o.id}</td><td>${o.name}</td><td>${o.items}</td><td>${o.utr || "WA"}</td><td>₹${o.total}</td><td>${o.status}</td><td><button type="button" class="btn-ghost btn-sm" onclick="openBill(${i})">Bill</button></td></tr>`).join("")
+        : `<tr><td colspan="7" style="color:var(--muted);">No orders yet.</td></tr>`;
     }
+
+    document.getElementById("exportCsv").onclick = () => {
+      const rows = [["Invoice", "Customer", "Phone", "Items", "UTR", "Total", "Status"], ...orders.map(o => [o.id, o.name, o.phone, o.items, o.utr, o.total, o.status])];
+      const csv = rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "alishorajewels-orders.csv";
+      a.click();
+    };
+
+    document.getElementById("rpPrintBtn").onclick = () => {
+      const m = document.getElementById("rpMachine");
+      m.classList.add("printing");
+      setTimeout(() => m.classList.remove("printing"), 900);
+    };
+    document.getElementById("rpCloseBtn").onclick = () => document.getElementById("receiptPrinter").classList.remove("open");
 
     function renderPhotoSwap() {
       document.getElementById("photoList").innerHTML = PRODUCTS.map((p, idx) => `
-        <div class="photo-row">
-          <span><strong>${p.name}</strong></span>
-          <input type="file" accept="image/*" onchange="swapImg(${idx}, this)" />
-        </div>`).join("");
+        <div class="photo-row"><span><strong>${p.name}</strong></span><input type="file" accept="image/*" onchange="swapImg(${idx}, this)" /></div>`).join("");
     }
-
     function swapImg(idx, input) {
       const file = input.files?.[0];
       if (!file) return;
@@ -526,25 +586,26 @@
         phone: document.getElementById("custPhone").value,
         items: bag.map(i => `${i.name} x${i.qty}`).join(", "),
         utr: document.getElementById("custUtr").value,
-        total
+        total,
+        status: "Paid / Pending Verify"
       });
       bag = [];
       updateBagUI();
       renderSales();
+      openBill(0);
       document.getElementById("bagOverlay").classList.remove("open");
-      showPouch("Order confirmed! Thank you");
+      showPouch("Order saved & receipt ready");
     };
 
     document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; render(); });
     document.getElementById("wishFilterBtn").onclick = function () { wishOnly = !wishOnly; this.classList.toggle("active", wishOnly); render(); };
-    document.getElementById("openBag").onclick = () => document.getElementById("bagOverlay").classList.add("open");
-    document.getElementById("heroUpiBtn").onclick = () => document.getElementById("bagOverlay").classList.add("open");
+    ["openBag", "heroQr"].forEach(id => { document.getElementById(id).onclick = () => document.getElementById("bagOverlay").classList.add("open"); });
     document.getElementById("closeBag").onclick = () => document.getElementById("bagOverlay").classList.remove("open");
     document.getElementById("toggleSales").onclick = () => { renderSales(); document.getElementById("salesSection").classList.toggle("open"); };
     document.getElementById("hideSales").onclick = () => document.getElementById("salesSection").classList.remove("open");
     document.getElementById("openPhotos").onclick = () => { renderPhotoSwap(); document.getElementById("photoOverlay").classList.add("open"); };
     document.getElementById("closePhotos").onclick = () => document.getElementById("photoOverlay").classList.remove("open");
-    ["bagOverlay", "photoOverlay"].forEach(id => {
+    ["qvOverlay", "bagOverlay", "photoOverlay"].forEach(id => {
       document.getElementById(id).onclick = e => { if (e.target.id === id) e.target.classList.remove("open"); };
     });
 
@@ -552,4 +613,13 @@
     updateBagUI();
   </script>
 </body>
-</html>
+</html> <!-- Reviews -->
+    <section class="sec" id="reviews">
+      <h2 class="sec-title">Customer Love</h2>
+      <p class="sec-sub">Notes from buyers across India.</p>
+      <div class="cards-3">
+        <article class="info-card"><div class="stars">★★★★★</div><p>“Butterfly Glow Necklace and Clover Set both look like fine jewellery.”</p><span class="rev-author">— Rizwana, New Delhi</span></article>
+        <article class="info-card"><div class="stars">★★★★★</div><p>“The 4-piece heart set is effortless to gift and stays bright.”</p><span class="rev-author">— Aaniya Akhtar, Delhi</span></article>
+        <article class="info-card"><div class="stars">★★★★★</div><p>“Crystal Luxe Bangle still looks new after daily wear.”</p><span class="rev-author">— Sajal, Mumbai</span></article>
+      </div>
+    </section>
