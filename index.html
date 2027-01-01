@@ -4,9 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>alishorajewels | Waterproof 18K Gold Stainless Steel Jewellery</title>
+  <meta name="description" content="Shop waterproof 18K gold PVD stainless steel anti-tarnish jewellery at alishorajewels.in. Necklaces, sets, bracelets, gift combos, Razorpay UPI & WhatsApp ordering." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://alishorajewels.in/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <style>
     :root {
       --cream: #FAF6F0;
@@ -84,12 +88,13 @@
     .sec-title { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 40px); font-weight: 600; text-align: center; margin: 0 0 10px; }
     .sec-sub { text-align: center; color: var(--muted); font-size: 13.5px; max-width: 620px; margin: 0 auto 28px; }
 
-    .btn, .btn-ghost, .btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 18px; border-radius: 999px; cursor: pointer; text-decoration: none; transition: transform 190ms var(--snap); }
-    .btn:hover, .btn-ghost:hover, .btn-wa:hover { transform: translateY(-2px); }
-    .btn:active, .btn-ghost:active, .btn-wa:active { transform: scaleX(1.14) scaleY(0.78) translateY(2px); transition-duration: 70ms; }
+    .btn, .btn-ghost, .btn-wa, .btn-rzp { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 18px; border-radius: 999px; cursor: pointer; text-decoration: none; transition: transform 190ms var(--snap); }
+    .btn:hover, .btn-ghost:hover, .btn-wa:hover, .btn-rzp:hover { transform: translateY(-2px); }
+    .btn:active, .btn-ghost:active, .btn-wa:active, .btn-rzp:active { transform: scaleX(1.14) scaleY(0.78) translateY(2px); transition-duration: 70ms; }
     .btn { background: var(--espresso); color: #FFF; border: 1px solid var(--espresso); box-shadow: 0 6px 16px rgba(43,23,20,0.14); }
     .btn-ghost { background: var(--card); color: var(--ink); border: 1px solid var(--gold-soft); }
     .btn-wa { background: var(--accent); color: #FFF; border: 1px solid var(--accent); }
+    .btn-rzp { background: #1E3A8A; color: #FFF; border: 1px solid #1E3A8A; }
     .btn-sm { padding: 7px 13px; font-size: 10px; }
 
     .hero { text-align: center; padding: 54px 0 36px; position: relative; }
@@ -258,7 +263,7 @@
       </div>
       <div class="panel">
         <table>
-          <thead><tr><th>Invoice</th><th>Customer</th><th>Items</th><th>UTR</th><th>Total</th><th>Status</th><th>Bill</th></tr></thead>
+          <thead><tr><th>Invoice</th><th>Customer</th><th>Items</th><th>UTR / Pay ID</th><th>Total</th><th>Status</th><th>Bill</th></tr></thead>
           <tbody id="orderRows"></tbody>
         </table>
       </div>
@@ -277,9 +282,10 @@
     <section class="hero">
       <span class="pill">Anti-Tarnish • Waterproof 18K PVD</span>
       <h1>Everyday luxury, <em>crafted to stay golden.</em></h1>
-      <p>18K champagne-gold stainless steel jewellery designed for Indian weather—shop directly, order on WhatsApp, or pay via Paytm UPI.</p>
+      <p>18K champagne-gold stainless steel jewellery designed for Indian weather—pay via Razorpay, Paytm UPI, or order on WhatsApp.</p>
       <div class="hero-actions">
         <a href="#collection" class="btn">Explore Collection</a>
+        <button type="button" class="btn-rzp" id="heroRzp">Pay with Razorpay</button>
         <button type="button" class="btn-ghost" id="heroQr">Pay via UPI</button>
       </div>
     </section>
@@ -333,7 +339,7 @@
     <section class="sec" id="faq" style="border-bottom:none;">
       <h2 class="sec-title">Care &amp; Order FAQ</h2>
       <div class="faq-list">
-        <details class="faq-item" open><summary>1. How do I place my order?</summary><p>Add pieces to your bag for Paytm UPI QR + UTR billing, or click “WhatsApp” on any card for direct assistance.</p></details>
+        <details class="faq-item" open><summary>1. How do I place my order?</summary><p>Add pieces to your bag for Razorpay checkout, Paytm UPI QR + UTR billing, or click “WhatsApp” on any card.</p></details>
         <details class="faq-item"><summary>2. How fast is delivery across India?</summary><p>Orders are dispatched within 24–48 hours and delivered in 3–6 working days via tracked courier.</p></details>
         <details class="faq-item"><summary>3. How should I care for 18K PVD stainless steel?</summary><p>Wipe gently with a soft dry cloth after use and store in the keepsake potli away from direct perfume spray.</p></details>
       </div>
@@ -413,7 +419,8 @@
         <input id="custName" placeholder="Your Full Name" required />
         <input id="custPhone" placeholder="Phone / WhatsApp Number" required />
         <input id="custAddr" placeholder="Delivery Address & Pincode" required />
-        <input id="custUtr" placeholder="12-digit UPI UTR (optional)" />
+        <input id="custUtr" placeholder="12-digit UPI UTR (optional for Razorpay)" />
+        <button type="button" class="btn-rzp" id="payRazorpayBtn">Pay with Razorpay</button>
         <button type="submit" class="btn">Confirm UPI Order</button>
       </form>
       <a class="btn-wa" id="waCheckout" target="_blank" rel="noopener">Order Bag on WhatsApp</a>
@@ -422,6 +429,7 @@
 
   <script>
     const WA_NUMBER = "919899924458";
+    const RAZORPAY_KEY_ID = "rzp_live_UJAz9sUw1H7gd4";
     const fakeJewelImg = (title, accent) => "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" width="700" height="630" viewBox="0 0 700 630">
         <rect width="700" height="630" fill="#F3ECE1"/>
@@ -574,7 +582,7 @@
         <div style="text-align:center;font-size:10.5px;">Invoice: ${o.id} • ${o.status}</div>
         <div class="rp-rule"></div>
         <div class="rp-row"><span>Customer</span><span>${o.name}</span></div>
-        <div class="rp-row"><span>UTR</span><span>${o.utr || "WhatsApp"}</span></div>
+        <div class="rp-row"><span>Ref</span><span>${o.utr || "WhatsApp"}</span></div>
         <div class="rp-rule"></div>
         <div>${o.items}</div>
         <div class="rp-rule"></div>
@@ -596,8 +604,59 @@
         : `<tr><td colspan="7" style="color:var(--muted);">No orders yet.</td></tr>`;
     }
 
+    function saveOrder(refCode, statusLabel) {
+      const total = bag.reduce((s, i) => s + i.price * i.qty, 0);
+      const nameVal = document.getElementById("custName").value.trim() || "Customer";
+      const phoneVal = document.getElementById("custPhone").value.trim() || WA_NUMBER;
+      orders.unshift({
+        id: "ALY-" + String(101 + orders.length),
+        name: nameVal,
+        phone: phoneVal,
+        items: bag.map(i => `${i.name} x${i.qty}`).join(", "),
+        utr: refCode,
+        total,
+        status: statusLabel
+      });
+      bag = [];
+      updateBagUI();
+      renderSales();
+      document.getElementById("salesSection").classList.add("open");
+      openBill(0);
+      document.getElementById("bagOverlay").classList.remove("open");
+      showPotli("Order saved & thermal bill ready");
+    }
+
+    function startRazorpay() {
+      if (!bag.length) return alert("Your bag is empty!");
+      if (typeof Razorpay === "undefined") return alert("Razorpay checkout script load nahi hua, refresh karke try karo.");
+      const total = bag.reduce((s, i) => s + i.price * i.qty, 0);
+      const rzp = new Razorpay({
+        key: RAZORPAY_KEY_ID,
+        amount: total * 100,
+        currency: "INR",
+        name: "alishorajewels",
+        description: bag.map(i => `${i.name} x${i.qty}`).join(", "),
+        prefill: {
+          name: document.getElementById("custName").value.trim(),
+          contact: document.getElementById("custPhone").value.trim()
+        },
+        theme: { color: "#2B1714" },
+        handler: function (response) {
+          saveOrder(response.razorpay_payment_id, "Paid via Razorpay");
+        }
+      });
+      rzp.open();
+    }
+
+    document.getElementById("payRazorpayBtn").onclick = startRazorpay;
+    document.getElementById("heroRzp").onclick = () => {
+      if (!bag.length) { addToBag(2); }
+      document.getElementById("bagOverlay").classList.add("open");
+      startRazorpay();
+    };
+
     document.getElementById("exportCsv").onclick = () => {
-      const rows = [["Invoice", "Customer", "Phone", "Items", "UTR", "Total", "Status"], ...orders.map(o => [o.id, o.name, o.phone, o.items, o.utr, o.total, o.status])];
+      const rows = [["Invoice", "Customer", "Phone", "Items", "Ref", "Total", "Status"], ...orders.map(o => [o.id, o.name, o.phone, o.items, o.utr, o.total, o.status])];
       const csv = rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
@@ -626,23 +685,7 @@
     document.getElementById("orderForm").onsubmit = e => {
       e.preventDefault();
       if (!bag.length) return alert("Your bag is empty!");
-      const total = bag.reduce((s, i) => s + i.price * i.qty, 0);
-      orders.unshift({
-        id: "ALY-" + String(101 + orders.length),
-        name: document.getElementById("custName").value,
-        phone: document.getElementById("custPhone").value,
-        items: bag.map(i => `${i.name} x${i.qty}`).join(", "),
-        utr: document.getElementById("custUtr").value,
-        total,
-        status: "Paid / Pending Verify"
-      });
-      bag = [];
-      updateBagUI();
-      renderSales();
-      document.getElementById("salesSection").classList.add("open");
-      openBill(0);
-      document.getElementById("bagOverlay").classList.remove("open");
-      showPotli("Order saved & thermal bill ready");
+      saveOrder(document.getElementById("custUtr").value.trim() || "UPI QR", "Paid / Pending Verify");
     };
 
     document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; render(); });
